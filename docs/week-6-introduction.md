@@ -8,6 +8,8 @@ You already know that an AI application can call a model and use tools. This les
 
 ## 1. What is LangGraph? { #what-is-langgraph }
 
+**What we do:** Learn what LangGraph is and what it is not.
+
 **LangGraph is a software framework for building programs whose work is organized into connected steps.** A framework is a library that gives you a structure and tools for building an application. In this course, you use LangGraph from Python.
 
 You define the individual steps, the information available to them, and the rules connecting them. LangGraph then runs those steps according to your connections and carries the information through the workflow.
@@ -24,6 +26,8 @@ LangGraph is not a language model. It does not itself understand an email or wri
 | How does the whole process fit together? | Graph |
 
 ## 2. Start with a task, not an API { #why-workflow }
+
+**What we do:** Turn an email task into steps and find where a choice is made.
 
 Imagine an assistant called Alfred sorting fictional emails. We want these behaviors:
 
@@ -51,6 +55,8 @@ You could implement this with ordinary Python functions and an `if` statement. L
     Classification is the decision point. Spam follows the upper route and ends. Review belongs to the lower route, so it does not run for spam.
 
 ## 3. When should I use LangGraph? { #when-to-use }
+
+**What we do:** Learn when LangGraph helps and when plain Python is enough.
 
 ### Control or freedom?
 
@@ -122,6 +128,8 @@ The figure uses fixed rules. A model can also make the decision, but you still d
 
 ## 4. Separate the model from the workflow { #model-and-graph }
 
+**What we do:** See which jobs belong to Python, the model and LangGraph.
+
 A model call and a workflow connection have different jobs.
 
 | Part | What it does | Email example |
@@ -135,6 +143,8 @@ A model's classification does not automatically send the program to another step
 For our first exercises, ordinary Python rules will make decisions so you can inspect the workflow without an API key. Later, a model can produce the classification while the graph still defines the allowed routes. Using a model changes how a step does its work; it does not remove the need to define the workflow.
 
 ## 5. The four building blocks { #vocabulary }
+
+**What we do:** Learn four words: node, state, edge and graph.
 
 We can now give names to the parts of the email workflow.
 
@@ -162,6 +172,8 @@ The **graph** combines the nodes, state definition, and connections into a workf
 
 ## 6. Follow the information through one email { #state-example }
 
+**What we do:** Follow one email and see what the program knows after each step.
+
 Suppose the input email asks to arrange a meeting. Follow what is known at each point:
 
 | Point in the workflow | Email | Classification | Draft |
@@ -182,6 +194,8 @@ Now imagine the classification is **spam** instead. The conditional edge selects
 
 ## 7. A workflow can return to an earlier step { #routes }
 
+**What we do:** See how a program can go back to a step, and how it stops.
+
 Some tasks need a repeated action rather than a single pass. An assistant might request a calculator tool, inspect its result, and then answer.
 
 ```text
@@ -198,11 +212,15 @@ You will build this in Lesson 27. For now, identify the return arrow and the exi
 
 ## 8. Connect this to what you already know { #compare }
 
+**What we do:** Connect this week to what you learned in Week 5.
+
 In Week 5, LlamaIndex workflows connected steps using events: a step could produce an event that another step handled. Here you will explicitly connect nodes and define the state they share. Both approaches organize work across steps; the way you describe the connections differs.
 
 You can understand this week's first graph without remembering LlamaIndex syntax. Focus on three questions: **what does each step do, what data does it need, and what runs next?**
 
 ## 9. Plan your first small graph { #observe }
+
+**What we do:** Draw the small graph that you will code in Lesson 25.
 
 Before adding email decisions or tools, build a workflow with just two actions: write a greeting, then add a sentence saying the assistant is ready. This keeps the route simple while you learn the building blocks.
 
@@ -229,6 +247,8 @@ In Lesson 25, you will give these two nodes the Python names `greet` and `finish
     The greeting changes because its text uses the input name. The arrows stay the same because this graph always runs the two actions in the same order. Changing input data does not by itself change the graph's connections.
 
 ## 10. Check your understanding { #check }
+
+**What we do:** Answer five questions to check what you understood.
 
 In section 24 of `evidence.md`, include your greeting diagram and answer:
 

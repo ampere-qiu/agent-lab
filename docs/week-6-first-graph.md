@@ -4,6 +4,8 @@
 
 ## Before you start { #predict }
 
+**What we do:** Look at the graph and guess the result before coding.
+
 The graph we want is:
 
 ```text
@@ -21,6 +23,8 @@ Predict: if `finish` never runs, which part of the final message would disappear
     If finish never runs, only `Good evening, Bruce.` remains and the path is `greet`. The readiness sentence is missing.
 
 ## Step 1 — Define the shared state { #state }
+
+**What we do:** List the data that the program will keep.
 
 **Purpose:** `my_hello_graph.py` takes a name as input, runs two Python functions, and prints the greeting and visited-node path in the terminal. It uses no LLM.
 
@@ -43,6 +47,8 @@ class GreetingState(TypedDict):
     `name` is the person addressed. `message` is the text we are building. `visited` is a list of the nodes that have run; we will update it ourselves to produce a visible execution trace.
 
 ## Step 2 — Add two nodes { #nodes }
+
+**What we do:** Write two functions. Each one does one job.
 
 At the **bottom of the same file**, add this block. Keep everything from Step 1.
 
@@ -69,6 +75,8 @@ def finish(state: GreetingState) -> dict:
 
 ## Step 3 — Connect the nodes { #edges }
 
+**What we do:** Tell LangGraph which function runs first and which runs next.
+
 Append a function that creates the graph:
 
 ```python title="Append below finish"
@@ -93,6 +101,8 @@ def build_graph():
     Removing only the greet → finish edge leaves greet reachable from START, but finish never runs. After invoking, the message is `Good evening, Bruce.` and the path is `greet`. Restore the edge before continuing.
 
 ## Step 4 — Invoke it and inspect the state { #run }
+
+**What we do:** Run the graph with the name Bruce and look at the result.
 
 Append the final block:
 
@@ -129,6 +139,8 @@ The two `print()` calls you just added produce these labels. `MESSAGE` shows the
 
 ## Step 5 — Make one change { #modify }
 
+**What we do:** Change only the name and see what changes.
+
 In `my_hello_graph.py`, find this part in `main()`:
 
 ```python
@@ -152,6 +164,8 @@ What changed? What stayed the same? In `evidence.md`, record **both outputs** an
 | Only greet appears | Restore the greet → finish connection. |
 
 ## Completion check { #checkpoint }
+
+**What we do:** Check your notes before the next lesson.
 
 Your evidence should contain the original two-line output, the modified two-line output, and short answers to these questions:
 

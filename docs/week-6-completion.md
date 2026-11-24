@@ -2,6 +2,8 @@
 
 ## Check your evidence { #evidence }
 
+**What we do:** Check that your notes are complete.
+
 Use these exact headings in `evidence.md`. Rename an older heading rather than making a duplicate. Keep any work already written under it.
 
 | Heading | What to include |
@@ -14,6 +16,8 @@ Use these exact headings in `evidence.md`. Rename an older heading rather than m
 
 ## Reflection { #reflection }
 
+**What we do:** Answer four questions in your own words.
+
 1. Which decision is made by Python in the offline email graph? How would the optional model change that step?
 2. What does the offline tool demo really execute, and what does it simulate?
 3. Which mistake did you investigate? Record the error type, the line you checked and the change that fixed it.
@@ -22,6 +26,8 @@ Use these exact headings in `evidence.md`. Rename an older heading rather than m
 You can complete Week 6 without an API key. Record optional live attempts separately as successful, failed or not attempted; never label an offline transcript run as image recognition. Keep credentials out of evidence.
 
 ## Quick glossary { #glossary }
+
+**What we do:** Look up any word you forgot.
 
 | Term | Meaning in these lessons |
 | --- | --- |
@@ -41,6 +47,8 @@ You can complete Week 6 without an API key. Record optional live attempts separa
 | Traceback | Error report showing the exception type, file and line |
 
 ## Final check { #checkpoint }
+
+**What we do:** Run your programs one last time.
 
 Run your restored original versions:
 

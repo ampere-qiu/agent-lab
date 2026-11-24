@@ -10,6 +10,8 @@ Create the file beside `requirements.txt`, keeping existing work under a backup 
 
 ## Before the code: five different jobs { #observe }
 
+**What we do:** Meet five names you will see in the code.
+
 | Name | Job |
 | --- | --- |
 | `Annotated` | Attach a rule to the state field |
@@ -21,6 +23,8 @@ Create the file beside `requirements.txt`, keeping existing work under a backup 
 `bind_tools` is needed only in the optional live section: it tells a model which tools it may request, but does not execute them. In the offline section, Python creates the tool request explicitly. The route is assistant → tools → assistant, followed by exit when the assistant has no tool request.
 
 ## Step 1 — Describe the shared history { #state }
+
+**What we do:** Make a place to keep the messages. Nothing runs yet.
 
 Create **`my_document_graph.py`** beside `requirements.txt` and save this first block.
 
@@ -55,6 +59,8 @@ python my_document_graph.py
 **You should see:** nothing. No output and no error means this step works.
 
 ## Step 2 — Test tools directly { #tools }
+
+**What we do:** Write two tools: one divides numbers, one reads the note. Test the divide tool alone.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -96,6 +102,8 @@ python -c "from my_document_graph import divide; print(divide.invoke({'a': 6790,
 ```
 
 ## Step 3 — Request a tool, then read its result { #assistant }
+
+**What we do:** Write the assistant. It asks for a tool, then uses the result to answer.
 
 This block does one of two jobs, depending on the **last message**:
 
@@ -160,6 +168,8 @@ python -c "from my_document_graph import scripted_assistant, MATH_QUESTION; from
 
 ## Step 4 — Connect the loop and check history { #edges }
 
+**What we do:** Join the assistant and tools in a loop, then test it.
+
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
 ```python title="my_document_graph.py — block 4 of 6"
@@ -204,6 +214,8 @@ python -c "from my_document_graph import build_graph, run_task; print(len(run_ta
 ```
 
 ## Step 5 — Print IDs and detect incomplete runs { #inspect }
+
+**What we do:** Print each message and its ID. Show a warning if something is missing.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -258,6 +270,8 @@ TOOL CALL COUNT: 1 | TOOL RETURN COUNT: 1
 ```
 
 ## Step 6 — Run both tasks { #main }
+
+**What we do:** Run both tasks: the math question and the note question.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -323,6 +337,8 @@ The last checkpoint runs the complete file. Inspect the printed results before t
 
 ## Check the actual values, IDs and final answer { #verify }
 
+**What we do:** Make a small test file that checks the answers are correct.
+
 The math result must be `1358.0`; the note result and final answer must include `200 g spinach`. Compare the printed **CALL ID** with **RETURN ID**. A 1/1 count does not prove success: an error is also a returned result.
 
 Create **`check_my_tools.py`** beside the program. It checks the original fixture values as well as the message sequence. It uses no model. Restore the original arithmetic before running it; the changed or zero-division version must fail these baseline assertions.
@@ -371,6 +387,8 @@ note PASS: matching IDs, expected tool result and final answer
 
 ## Make a change and observe a failure { #modify }
 
+**What we do:** Change the numbers on purpose, see the check fail, then change them back.
+
 Replace **two lines** in `my_document_graph.py`. Keep the spaces at the start of the second line. The first is near the top; the second is inside `scripted_assistant`.
 
 ```python
@@ -412,12 +430,17 @@ MATH_QUESTION = "Use the divide tool to divide 6790 by 5. What does it return?"
 | Error / symptom | Check |
 | --- | --- |
 | 1 request / 1 return but no answer | Check the warning and restore `builder.add_edge("tools", "assistant")`. |
+| `ModuleNotFoundError: No module named 'my_document_agent'` | The import name must match your file name. Keep the file as `my_document_graph.py` and write `from my_document_graph import ...`, without `.py`. Use **graph**, not **agent**. |
 | `ValueError: ... found unknown target 'tools'` | Keep the tool node named `tools`: tools_condition uses that default destination. |
 | Question not supported | Offline is scripted. Use the exact constants, or change both the explicit tool arguments and question constant. |
 | `NoneType ... invoke` | Check build_graph returns builder.compile(); keep node functions at the left margin. This is not a Groq-key error. |
 | `AssertionError` in check_my_tools.py | Read the failed line. Restore 6790 / 5 and the original transcript before the baseline check; an error result must not pass. |
 
 ## Optional live model: separate file { #groq }
+
+**What we do:** If you want, let a real Groq model choose the tools and read the image.
+
+**Do not forget:** before running, [create `.env` with your own Groq key](week-6-learning-plan.md#env).
 
 Finish the offline checks first. These optional files use your existing `.env` and Groq account; requests consume quota. Copy `.env.example` only if `.env` does not exist. Set your own key and an available model; never put the key in code or evidence. Check [Groq models](https://console.groq.com/docs/models). Tested live on 2026-11-24 with `qwen/qwen3.8-27b`: this program completed successfully twice. Your wording may differ, and available models and limits can change. Errors keep their traceback. For authentication, model or JSON errors, stop and fix the cause.
 
@@ -426,6 +449,8 @@ Finish the offline checks first. These optional files use your existing `.env` a
 **Purpose:** my_document_groq.py uses a tool-calling model and reads the supplied PNG through a vision model. It sends the fictional PNG to Groq, so choose a model supporting tool calls and image input. The offline TXT is not used for live extraction.
 
 ## Step 1 — Imports and vision tool { #live-1 }
+
+**What we do:** Write a tool that sends the note image to the model to read.
 
 Create **`my_document_groq.py`** beside `requirements.txt` and save this first block.
 
@@ -456,6 +481,8 @@ def extract_text(img_path: str) -> str:
     The path check allows only the supplied note. `base64` changes the PNG's bytes into plain text so they fit inside a request. `data:image/png;base64,` tells the model that this text is a PNG image. One message carries both the instruction and the image.
 
 ## Step 2 — Model assistant and execution { #live-2 }
+
+**What we do:** Connect the model to the two tools, then run both tasks.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -490,6 +517,8 @@ python my_document_groq.py
 
 ### Check your live output { #live-output }
 
+**What we do:** Compare your IDs and answers with our example.
+
 A shortened example from our test (`...` marks removed lines):
 
 ```text
@@ -517,6 +546,8 @@ TOOL CALL COUNT: 1 | TOOL RETURN COUNT: 1
 Your IDs will be different, but each request ID must match its return ID. The model may write `6790` instead of `6790.0`, list the items in another order, or use `**bold**` marks. These are normal. Compare the items and quantities with the PNG.
 
 ## Evidence and next step { #checkpoint }
+
+**What we do:** Check your notes before finishing Week 6.
 
 Keep both original results, printed request/return IDs, the baseline PASS, the changed-result failure and the zero-division observation. Explain why counts alone are insufficient. **Next:** [Week 6 completion and glossary](week-6-completion.md).
 

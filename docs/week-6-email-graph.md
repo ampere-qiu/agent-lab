@@ -6,11 +6,15 @@
 
 ## Predict the routes { #observe }
 
+**What we do:** Guess which path each email will take.
+
 Legitimate mail should pass through reading, classification, drafting and simulated notification. Spam should stop after handling spam. The urgent sample is currently legitimate: there is no urgent-specific route yet. **All three cases will run**, without `--case` or `--mode` arguments.
 
 Write your prediction under **26 — Email routing** in `evidence.md`. You will run short checks before completing the program.
 
 ## File layout { #layout }
+
+**What we do:** See where each part goes, so the indentation is correct.
 
 All node functions start at the left margin. Only graph registration and connections belong inside `build_graph`. Keep every function definition separate; no function is defined inside another function.
 
@@ -25,6 +29,8 @@ def build_graph(...):
 ```
 
 ## Step 1 — Keep the email and decisions { #state }
+
+**What we do:** List the data to keep for one email. Nothing runs yet.
 
 Create **`my_email_graph.py`** beside `requirements.txt` and save this first block.
 
@@ -57,6 +63,8 @@ python my_email_graph.py
 **You should see:** nothing. No output and no error means this step works.
 
 ## Step 2 — Read and classify { #classify }
+
+**What we do:** Write two functions: one reads the email, one decides if it is spam.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -97,6 +105,8 @@ True
 ```
 
 ## Step 3 — Add actions and a route label { #actions }
+
+**What we do:** Write what happens to spam and normal mail, then choose a path label.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -139,6 +149,8 @@ spam
 ```
 
 ## Step 4 — Connect and test one email { #edges }
+
+**What we do:** Join all the functions into one graph and test one email.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -189,6 +201,8 @@ Reading: Meeting at Wayne Enterprises
 ```
 
 ## Step 5 — Run all three samples { #main }
+
+**What we do:** Run all three emails and compare their paths.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -243,6 +257,8 @@ The last checkpoint runs the complete file. Inspect the printed results before t
 
 ## Compare the results and change an input { #modify }
 
+**What we do:** Change one email subject and check that its path changes.
+
 Check all three printed paths: legitimate and urgent end at `notify_mr_wayne`; spam ends at `handle_spam` and has no draft. Save all three paths in **26 — Email routing**.
 
 Create **`check_my_email.py`** beside your program. It changes a copy of a legitimate sample and checks that it becomes spam, without changing the fixture. It uses no LLM.
@@ -276,6 +292,8 @@ CHANGED INPUT PATH: read_email -> classify_email -> handle_spam
 ```
 
 ## Optional challenge: an urgent route { #challenge }
+
+**What we do:** If you want more practice, add one new path for urgent mail.
 
 Create `my_urgent_graph.py` to route urgent mail through a new node before drafting. Input is the same samples; output is the three paths. Keep spam priority and your baseline file unchanged. No LLM is used. Predict all paths before opening the solution.
 
@@ -337,6 +355,10 @@ Create `my_urgent_graph.py` to route urgent mail through a new node before draft
 
 ## Optional live model: separate file { #groq }
 
+**What we do:** If you want, let a real Groq model classify and write the draft.
+
+**Do not forget:** before running, [create `.env` with your own Groq key](week-6-learning-plan.md#env).
+
 Finish the offline checks first. These optional files use your existing `.env` and Groq account; requests consume quota. Copy `.env.example` only if `.env` does not exist. Set your own key and an available model; never put the key in code or evidence. Check [Groq models](https://console.groq.com/docs/models). Tested live on 2026-11-24 with `qwen/qwen3.8-27b`: this program completed successfully twice. Your wording may differ, and available models and limits can change. Errors keep their traceback. For authentication, model or JSON errors, stop and fix the cause.
 
 **If you see error 429 (too many requests):** wait one minute, then run the command once more. If it fails again, stop and record it. Remove your organization ID (`org_...`) before pasting an error into evidence. The starter helper already limits each reply to 400 tokens, so you do not need to change anything.
@@ -344,6 +366,8 @@ Finish the offline checks first. These optional files use your existing `.env` a
 **Purpose:** my_email_groq.py uses model-powered classification and drafting with the existing email graph. No sending occurs. Its parser is used only here: it validates actual model JSON before routing.
 
 ## Step 1 — Imports and strict JSON parser { #live-1 }
+
+**What we do:** Write a check for the model answer, so a bad answer stops the program.
 
 Create **`my_email_groq.py`** beside `requirements.txt` and save this first block.
 
@@ -372,6 +396,8 @@ def parse_classification(value: str) -> dict:
 
 ## Step 2 — Model-backed nodes { #live-2 }
 
+**What we do:** Write two functions that ask the model: one classifies, one drafts.
+
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
 ```python title="my_email_groq.py — block 2 of 3"
@@ -398,6 +424,8 @@ def draft_with_model(state):
     Each function is a node and makes **one** model request. The system message gives the job; the human message holds the email. `response_format` asks for JSON, because the parser needs it. Each function returns only the state items it changes.
 
 ## Step 3 — Run two samples { #live-3 }
+
+**What we do:** Run one normal email and one spam email with the model.
 
 Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.
 
@@ -428,6 +456,8 @@ python my_email_groq.py
 
 ### Check your live output { #live-output }
 
+**What we do:** Compare your result with ours and check the draft for mistakes.
+
 A shortened example from our test (`...` marks removed lines). Your draft wording may differ. Compare `IS_SPAM` and `PATH`.
 
 ```text
@@ -455,6 +485,8 @@ PATH: read_email -> classify_email -> handle_spam
     It says the request **was forwarded**, but nothing was sent or forwarded. It also **promises** to check Mr. Wayne's availability and follow up; the program does neither. The prompt said not to invent commitments, and the model still did. A prompt is a request, not a guarantee, so a person must review the draft.
 
 ## Evidence and next step { #checkpoint }
+
+**What we do:** Check your notes before the next lesson.
 
 Keep all three email paths, your changed-input result, and explain why category and route labels differ. **Next:** [27 · Tool-using agent](week-6-tool-agent.md).
 
