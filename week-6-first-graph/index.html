@@ -2040,6 +2040,7 @@
 <h1 id="week-6-first-graph">25 · Build your first LangGraph<a class="headerlink" href="#week-6-first-graph" title="Permanent link">&para;</a></h1>
 <p><strong>Goal:</strong> build the greeting graph yourself by creating its state, nodes, edges, and execution. Work in the <code translate="no">week06-exercises</code> folder. Create <code translate="no">my_hello_graph.py</code> by following the steps below.</p>
 <h2 id="predict">Before you start<a class="headerlink" href="#predict" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Look at the graph and guess the result before coding.</p>
 <p>The graph we want is:</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>START → greet → finish → END
 </code></pre></div>
@@ -2051,6 +2052,7 @@
 <p>If finish never runs, only <code translate="no">Good evening, Bruce.</code> remains and the path is <code translate="no">greet</code>. The readiness sentence is missing.</p>
 </details>
 <h2 id="state">Step 1 — Define the shared state<a class="headerlink" href="#state" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> List the data that the program will keep.</p>
 <p><strong>Purpose:</strong> <code translate="no">my_hello_graph.py</code> takes a name as input, runs two Python functions, and prints the greeting and visited-node path in the terminal. It uses no LLM.</p>
 <p>In VS Code, select <strong>File → New Text File</strong>, then save it as <strong><code translate="no">my_hello_graph.py</code></strong> beside <code translate="no">requirements.txt</code>. Paste this first block:</p>
 <div class="highlight"><span class="filename">my_hello_graph.py — start here</span><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
@@ -2067,6 +2069,7 @@
 <p><code translate="no">name</code> is the person addressed. <code translate="no">message</code> is the text we are building. <code translate="no">visited</code> is a list of the nodes that have run; we will update it ourselves to produce a visible execution trace.</p>
 </details>
 <h2 id="nodes">Step 2 — Add two nodes<a class="headerlink" href="#nodes" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Write two functions. Each one does one job.</p>
 <p>At the <strong>bottom of the same file</strong>, add this block. Keep everything from Step 1.</p>
 <div class="highlight"><span class="filename">Append below GreetingState</span><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">GreetingState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="p">{</span>
@@ -2087,6 +2090,7 @@
 <p>A node does not have to construct the entire next state. LangGraph merges the returned updates into the existing state. In this example, each node updates <code translate="no">message</code> and <code translate="no">visited</code>. The code explicitly makes a new list instead of modifying <code translate="no">visited</code> in place.</p>
 </details>
 <h2 id="edges">Step 3 — Connect the nodes<a class="headerlink" href="#edges" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Tell LangGraph which function runs first and which runs next.</p>
 <p>Append a function that creates the graph:</p>
 <div class="highlight"><span class="filename">Append below finish</span><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">():</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">GreetingState</span><span class="p">)</span>
@@ -2107,6 +2111,7 @@
 <p>Removing only the greet → finish edge leaves greet reachable from START, but finish never runs. After invoking, the message is <code translate="no">Good evening, Bruce.</code> and the path is <code translate="no">greet</code>. Restore the edge before continuing.</p>
 </details>
 <h2 id="run">Step 4 — Invoke it and inspect the state<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Run the graph with the name Bruce and look at the result.</p>
 <p>Append the final block:</p>
 <div class="highlight"><span class="filename">Append at the bottom</span><pre><span></span><code translate="no"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">graph</span> <span class="o">=</span> <span class="n">build_graph</span><span class="p">()</span>
@@ -2131,6 +2136,7 @@
 </code></pre></div>
 <p>The two <code translate="no">print()</code> calls you just added produce these labels. <code translate="no">MESSAGE</code> shows the final text in state. <code translate="no">PATH</code> joins the names in your <code translate="no">visited</code> list, recording the order of the two functions. Compare each part with the route you predicted. If the output differs, check the exact node names and edge directions. The first graph uses <strong>no Groq credits</strong>.</p>
 <h2 id="modify">Step 5 — Make one change<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Change only the name and see what changes.</p>
 <p>In <code translate="no">my_hello_graph.py</code>, find this part in <code translate="no">main()</code>:</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Bruce"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"visited"</span><span class="p">:</span> <span class="p">[]}</span>
 </code></pre></div>
@@ -2164,6 +2170,7 @@
 </tbody>
 </table>
 <h2 id="checkpoint">Completion check<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Check your notes before the next lesson.</p>
 <p>Your evidence should contain the original two-line output, the modified two-line output, and short answers to these questions:</p>
 <ol>
 <li>Which lines define the state?</li>

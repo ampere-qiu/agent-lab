@@ -1606,6 +1606,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Prepare the environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not forget: create .env with your Groq key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1930,6 +1947,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Prepare the environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not forget: create .env with your Groq key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1975,6 +2009,7 @@
 <p><strong>Goal:</strong> understand a graph before adding an LLM: keep state, run nodes, and control which node executes next.</p>
 <p>This week adapts <a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">Hugging Face Agents Course Unit 2.3 — LangGraph</a> into runnable Python programs for your computer. You will use <strong>Python 3.11, VS Code, and a separate <code translate="no">week06-exercises</code> folder</strong>. The first exercises work <strong>offline</strong> (no API key and no Groq tokens). Lessons 26 and 27 build Alfred’s email workflow and tool loop, starting with offline checks.</p>
 <h2 id="route">Learning route<a class="headerlink" href="#route" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> See the pages for this week and the order to follow.</p>
 <table>
 <thead>
 <tr>
@@ -2018,6 +2053,7 @@
 </table>
 <p>Finish the checkpoint on each page before opening the next one. Read the explanations and sketch a workflow in Lesson 24; in Lessons 25–27, create your files in the guided steps, then run and modify them.</p>
 <h2 id="starter">1. Use the student starter<a class="headerlink" href="#starter" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Download the files you need and put them in the right folder.</p>
 <p><a class="md-button md-button--primary" href="../downloads/week06-starter.zip">Download the Week 6 student starter</a></p>
 <p>Extract the ZIP so that <code translate="no">week06-exercises</code> sits beside your previous exercise folders inside <code translate="no">agent-course</code>. It includes <strong>dependencies and sample data</strong>, not completed <code translate="no">my_*.py</code> programs. In the following lessons, you will create those yourself.</p>
 <table>
@@ -2038,7 +2074,7 @@
 </tr>
 <tr>
 <td><code translate="no">.env.example</code></td>
-<td>Template for a future API-key configuration; no key is needed yet.</td>
+<td>Template for your <code translate="no">.env</code> file. You need <code translate="no">.env</code> only for the Groq programs.</td>
 </tr>
 <tr>
 <td><code translate="no">assets/emails.json</code></td>
@@ -2050,15 +2086,38 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Starter updated: 2026-11-24.</strong> If you downloaded the ZIP before this update:</p>
+<p><strong>First time downloading Week 6?</strong> Extract the ZIP and continue to <strong>2. Prepare the environment</strong>. You have nothing to replace.</p>
+<details class="info">
+<summary>Only if you downloaded Week 6 on or before 2026-11-24: update two files</summary>
+<p>Two starter files changed. Your own work stays the same.</p>
 <ol>
-<li>Do not extract the new ZIP over your folder. Extract it somewhere else.</li>
-<li>Copy <strong><code translate="no">week06_common.py</code></strong> and <strong><code translate="no">assets/wayne_training_note.txt</code></strong> into your <code translate="no">week06-exercises</code> folder, replacing the old copies.</li>
-<li>Keep your <code translate="no">my_*.py</code> files, <code translate="no">check_my_*.py</code> files, <code translate="no">evidence.md</code>, <code translate="no">.env</code> and <code translate="no">.venv</code>. Add any other starter file you are missing.</li>
+<li>Download the ZIP again. Extract it in <strong>Downloads</strong>, not over your existing folder. This is the <strong>new folder</strong>.</li>
+<li>Copy these two files from the <strong>new folder</strong> to the same place in your <strong>existing folder</strong> (<code translate="no">agent-course/week06-exercises</code>). When the computer asks, choose <strong>Replace</strong>.</li>
 </ol>
-<p>To check: your <code translate="no">week06_common.py</code> should contain <code translate="no">max_tokens=400</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Copy from the new folder</th>
+<th>To your existing folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no">week06_common.py</code></td>
+<td><code translate="no">week06_common.py</code></td>
+</tr>
+<tr>
+<td><code translate="no">assets/wayne_training_note.txt</code></td>
+<td><code translate="no">assets/wayne_training_note.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Copy only these two files. Do not replace the whole <code translate="no">assets</code> folder or your own work: <code translate="no">my_*.py</code>, <code translate="no">check_my_*.py</code>, <code translate="no">evidence.md</code>, <code translate="no">.env</code> and <code translate="no">.venv</code>.</p>
+<p><strong>Check:</strong> open <code translate="no">week06_common.py</code> in your existing folder. If you see <code translate="no">max_tokens=400</code>, it is the new version.</p>
+</details>
 <p>You will create the <code translate="no">my_*.py</code> programs in Lessons 25–27.</p>
 <h2 id="environment">2. Prepare the environment<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Make a separate Python space for Week 6 and install the packages.</p>
 <p>Open <strong>VS Code → File → Open Folder</strong> and choose <code translate="no">week06-exercises</code>. Open a terminal. Install packages only once for this folder.</p>
 <p><strong>Mac Terminal</strong> (use the actual folder path if different):</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/agent-course/week06-exercises
@@ -2076,17 +2135,38 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python -m pip check
 </code></pre></div>
 <p>If the virtual environment already exists, activate it and skip its creation. All required offline checks in Lessons 24–27 work without editing <code translate="no">.env</code> or requesting a Groq key. Optional live Groq sections explain when a key and model are needed. A pip update notice is not an installation error.</p>
+<h3 id="env">Do not forget: create <code translate="no">.env</code> with your Groq key<a class="headerlink" href="#env" title="Permanent link">&para;</a></h3>
+<p><strong>What we do:</strong> Save your Groq key in a private file, so the Groq programs can use it.</p>
+<p>You need this before the <strong>Groq programs</strong> (<code translate="no">my_email_groq.py</code> and <code translate="no">my_document_groq.py</code>). The offline programs do not need it.</p>
+<p>If you already have <code translate="no">.env</code>, keep it and only check the key. Otherwise, copy the template in the <code translate="no">week06-exercises</code> terminal.</p>
+<p><strong>Mac Terminal:</strong></p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cp<span class="w"> </span>-n<span class="w"> </span>.env.example<span class="w"> </span>.env
+</code></pre></div>
+<p><strong>Windows Command Prompt:</strong></p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> .env <span class="k">copy</span> .env.example .env
+</code></pre></div>
+<p>Open <strong><code translate="no">.env</code></strong> in VS Code. Replace <code translate="no">paste_your_key_here</code> with <strong>your own</strong> Groq key from <a href="https://console.groq.com/keys">Groq API Keys</a>, then save:</p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GROQ_API_KEY=paste_your_key_here
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>GROQ_MODEL=qwen/qwen3.8-27b
+</code></pre></div>
+<ul>
+<li>The file name is exactly <code translate="no">.env</code>, not <code translate="no">.env.txt</code>. It must be beside <code translate="no">week06_common.py</code>.</li>
+<li>Put the key in <code translate="no">.env</code>, not in <code translate="no">.env.example</code>.</li>
+<li>Never share <code translate="no">.env</code> or your key, and never paste the key into code or <code translate="no">evidence.md</code>.</li>
+</ul>
 <h2 id="evidence">3. Record real observations<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Make one file for your notes and results.</p>
 <p>Create <code translate="no">evidence.md</code> next to <code translate="no">requirements.txt</code> and add the headings below. If the file already exists, keep your observations and append only missing headings:</p>
-<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gh"># Week 6 — Evidence</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gu">## 24 — Concept sketch</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gu">## 25 — My graph, output and one modification</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gu">## 26 — Email routing</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gu">## 27 — Tool calls and loops</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gu">## Reflection</span>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gh"># Week 6 — Evidence</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="gu">## 24 — Concept sketch</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="gu">## 25 — My graph, output and one modification</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="gu">## 26 — Email routing</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="gu">## 27 — Tool calls and loops</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="gu">## Reflection</span>
 </code></pre></div>
 <p>This website does not automatically save your progress. Keep your code and observations locally. Never paste the contents of your <code translate="no">.env</code> or a secret API key into evidence.</p>
 <h2 id="workflow">4. Read, run, explain<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Learn the four actions you repeat in every practical.</p>
 <p>For each practical: <strong>predict</strong> what will happen, <strong>run</strong> the program, <strong>inspect</strong> the printed path, and <strong>explain</strong> why that path occurred. A correct-looking answer does not prove the program followed the expected route; show the actual path.</p>
 <p><strong>Start:</strong> <a href="../week-6-introduction/">24 · Introduction to LangGraph</a>.</p>
 <p><em>Based on <a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">HF Unit 2.3</a>. This local adaptation uses original fictional practice data. See the starter's <code translate="no">NOTICE.md</code>.</em></p>

@@ -2231,6 +2231,7 @@
 <p><strong>offlineのメモツールはPNGではなくTXTを読みます。PNGがなくても動くのは、画像認識をしていないためです。</strong> 画像を使うのは任意の実モデル用ファイルだけです。</p>
 <p><code translate="no">requirements.txt</code>の隣にファイルを作成します。同名の作業は別名で保存してください。記録は<strong>27 — Tool calls and loops</strong>に残します。</p>
 <h2 id="observe">コードの前に5つの役割を確認する<a class="headerlink" href="#observe" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>コードに出てくる5つの名前を確認します。</p>
 <table>
 <thead>
 <tr>
@@ -2263,6 +2264,7 @@
 </table>
 <p><code translate="no">bind_tools</code>は任意の実モデル部分で使います。モデルへ要求できるツールを教えるだけで、実行はしません。offlineではPythonが要求を明示的に作ります。assistant → tools → assistantと進み、ツール要求がなくなると終了します。</p>
 <h2 id="state">ステップ 1 — 共有履歴を定義する<a class="headerlink" href="#state" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メッセージを保存する場所を作ります。まだ処理は動きません。</p>
 <p><code translate="no">requirements.txt</code>と同じ場所に<strong><code translate="no">my_document_graph.py</code></strong>を新規作成し、最初のブロックを保存します。</p>
 <div class="highlight"><span class="filename">my_document_graph.py — block 1 of 6</span><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""Offline tool loop; no model calls or image recognition."""</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">TypedDict</span>
@@ -2289,6 +2291,7 @@
 </code></pre></div>
 <p><strong>表示の目安：</strong>何も表示されません。出力もエラーもなければ、このステップは成功です。</p>
 <h2 id="tools">ステップ 2 — ツールを直接試す<a class="headerlink" href="#tools" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>ツールを2つ書きます。1つは割り算、もう1つはメモの読み取りです。割り算だけを単独で試します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_document_graph.py — block 2 of 6</span><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nd">@tool</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -2319,6 +2322,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1358.0
 </code></pre></div>
 <h2 id="assistant">ステップ 3 — ツールを要求して結果を読む<a class="headerlink" href="#assistant" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>アシスタントを書きます。ツールを要求し、その結果を使って答えます。</p>
 <p>このブロックは、<strong>最後のメッセージ</strong>によって2つの仕事のどちらかをします。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. QUESTION  (HumanMessage)  -&gt; assistant asks for a tool
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2. REQUEST   (AIMessage with tool_calls)
@@ -2367,6 +2371,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>[{'name': 'divide', 'args': {'a': 6790.0, 'b': 5.0}, 'id': 'offline-division', 'type': 'tool_call'}]
 </code></pre></div>
 <h2 id="edges">ステップ 4 — ループを接続し履歴を確認する<a class="headerlink" href="#edges" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>アシスタントとツールをループでつなぎ、試します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_document_graph.py — block 4 of 6</span><pre><span></span><code translate="no"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">(</span><span class="n">assistant_node</span><span class="o">=</span><span class="n">assistant</span><span class="p">,</span> <span class="n">available_tools</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">tools</span> <span class="o">=</span> <span class="p">[</span><span class="n">divide</span><span class="p">,</span> <span class="n">extract_text</span><span class="p">]</span> <span class="k">if</span> <span class="n">available_tools</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">available_tools</span>
@@ -2401,6 +2406,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>4
 </code></pre></div>
 <h2 id="inspect">ステップ 5 — IDと未完了を表示する<a class="headerlink" href="#inspect" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>各メッセージとIDを表示します。足りないものがあれば警告を出します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_document_graph.py — block 5 of 6</span><pre><span></span><code translate="no"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">summarize_messages</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">calls</span><span class="p">,</span> <span class="n">results</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
@@ -2444,6 +2450,7 @@
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>TOOL CALL COUNT: 1 | TOOL RETURN COUNT: 1
 </code></pre></div>
 <h2 id="main">ステップ 6 — 両方の課題を実行する<a class="headerlink" href="#main" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>計算とメモの両方の質問を実行します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_document_graph.py — block 6 of 6</span><pre><span></span><code translate="no"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">graph</span> <span class="o">=</span> <span class="n">build_graph</span><span class="p">()</span>
@@ -2496,6 +2503,7 @@
 <h2 id="run">オフライン全体の実行<a class="headerlink" href="#run" title="この見出しへのリンク">&para;</a></h2>
 <p>最後の動作確認でファイル全体を実行します。表示結果を見てから次の検証へ進みます。</p>
 <h2 id="verify">値、ID、最終回答を確認する<a class="headerlink" href="#verify" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>答えが正しいかを調べる小さなテストファイルを作ります。</p>
 <p>計算結果は<code translate="no">1358.0</code>、メモの結果と回答には<code translate="no">200 g spinach</code>が必要です。表示された<strong>CALL ID</strong>と<strong>RETURN ID</strong>を比較します。エラーも結果として数えるため、1対1の件数だけでは成功とは限りません。</p>
 <p>同じ場所に<strong><code translate="no">check_my_tools.py</code></strong>を作成します。メッセージの順序に加え、元のデータでの値も確認します。モデルは使いません。計算を変更した場合は元に戻してから実行します。値を変えた版やゼロ除算の版では、この基準の検証は失敗するはずです。</p>
 <div class="highlight"><span class="filename">check_my_tools.py</span><pre><span></span><code translate="no"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIMessage</span><span class="p">,</span> <span class="n">HumanMessage</span><span class="p">,</span> <span class="n">ToolMessage</span>
@@ -2534,6 +2542,7 @@
 <a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>note PASS: matching IDs, expected tool result and final answer
 </code></pre></div>
 <h2 id="modify">変更し、失敗も観察する<a class="headerlink" href="#modify" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>わざと数値を変えて検証が失敗するのを確認し、元に戻します。</p>
 <p><code translate="no">my_document_graph.py</code>の<strong>2行</strong>を置き換えます。2行目の先頭の空白は残してください。1行目はファイルの上のほう、2行目は<code translate="no">scripted_assistant</code>の中にあります。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">MATH_QUESTION</span> <span class="o">=</span> <span class="s2">"Use the divide tool to divide 100 by 4. What does it return?"</span>
 </code></pre></div>
@@ -2566,6 +2575,10 @@
 <td>警告を読み、builder.add_edge("tools", "assistant")を戻します。</td>
 </tr>
 <tr>
+<td><code translate="no">ModuleNotFoundError: No module named 'my_document_agent'</code></td>
+<td>インポート名とファイル名を合わせます。ファイルは<code translate="no">my_document_graph.py</code>のままにし、<code translate="no">.py</code>を付けずに<code translate="no">from my_document_graph import ...</code>と書きます。<strong>agent</strong>ではなく<strong>graph</strong>です。</td>
+</tr>
+<tr>
 <td><code translate="no">ValueError: ... found unknown target 'tools'</code></td>
 <td>tools_conditionが使う既定の接続先なので、ツールノード名はtoolsにします。</td>
 </tr>
@@ -2584,10 +2597,13 @@
 </tbody>
 </table>
 <h2 id="groq">任意の実モデル：別ファイルで使う<a class="headerlink" href="#groq" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>希望する場合は、実際のGroqモデルでツールの選択と画像の読み取りを行います。</p>
+<p><strong>忘れずに：</strong>実行前に、<a href="../week-6-learning-plan/#env">自分のGroqキーを入れた<code translate="no">.env</code>を作ります</a>。</p>
 <p>先にofflineを確認します。任意のファイルは既存の.envとGroqアカウントを使い、呼び出しで利用枠を消費します。.envがない場合だけ.env.exampleをコピーし、自分のキーと利用できるモデルを設定します。キーはコードや記録に書きません。<a href="https://console.groq.com/docs/models">Groqのモデル</a>を確認してください。2026年11月24日に<code translate="no">qwen/qwen3.8-27b</code>で、英語版のコード（日本語版と同じ）を実行し、2回とも成功しました。文章は実行ごとに変わることがあり、利用できるモデルや上限も変わる場合があります。エラー時はトレースバックが表示されます。認証、モデル、JSONのエラーは、停止して原因を直します。</p>
 <p><strong>エラー429（利用が多すぎる）の場合：</strong>1分待ってから、もう1回だけ実行します。また失敗したら、停止して記録します。エラーを記録に貼る前に組織ID（<code translate="no">org_...</code>）を消してください。配布ヘルパーが返答を400トークンまでに制限しているため、自分で変更する必要はありません。</p>
 <p><strong>役割：</strong>my_document_groq.pyはモデルでツール要求を決め、画像対応モデルで配布PNGを読みます。架空のPNGをGroqへ送るため、ツールと画像入力に対応したモデルが必要です。実際の画像読み取りにはofflineのTXTを使いません。</p>
 <h2 id="live-1">ステップ 1 — インポートと画像用ツール<a class="headerlink" href="#live-1" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メモの画像をモデルへ送り、読み取ってもらうツールを書きます。</p>
 <p><code translate="no">requirements.txt</code>と同じ場所に<strong><code translate="no">my_document_groq.py</code></strong>を新規作成し、最初のブロックを保存します。</p>
 <div class="highlight"><span class="filename">my_document_groq.py — block 1 of 2</span><pre><span></span><code translate="no"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="sd">"""Optional live model and image-input tools. Uses only the supplied fictional PNG."""</span>
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
@@ -2614,6 +2630,7 @@
 <p>パスの確認で、配布されたメモだけを許可します。<code translate="no">base64</code>はPNGのバイト列を、リクエストに入れられる文字列に変えます。<code translate="no">data:image/png;base64,</code>は、この文字列がPNG画像だとモデルに伝えます。1つのメッセージに指示と画像の両方を入れます。</p>
 </details>
 <h2 id="live-2">ステップ 2 — モデル用ノードと実行<a class="headerlink" href="#live-2" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>モデルに2つのツールを使えるようにし、両方の課題を実行します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_document_groq.py — block 2 of 2</span><pre><span></span><code translate="no"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">assistant_with_model</span><span class="p">(</span><span class="n">state</span><span class="p">):</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">get_llm</span><span class="p">()</span><span class="o">.</span><span class="n">bind_tools</span><span class="p">([</span><span class="n">divide</span><span class="p">,</span> <span class="n">extract_text</span><span class="p">],</span> <span class="n">parallel_tool_calls</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -2641,6 +2658,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>python<span class="w"> </span>my_document_groq.py
 </code></pre></div>
 <h3 id="live-output">実行結果を確認する<a class="headerlink" href="#live-output" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>ここですること：</strong>自分のIDと回答を例と比べます。</p>
 <p>テスト時の出力を短くした例です（<code translate="no">...</code>は省略）。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>TOOL REQUEST: divide {'a': 6790, 'b': 5} | CALL ID: edsh5b108
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>ACTUAL TOOL RESULT: divide 1358.0
@@ -2664,6 +2682,7 @@
 </code></pre></div>
 <p>IDは実行ごとに変わりますが、要求のIDと結果のIDは一致する必要があります。モデルは<code translate="no">6790.0</code>ではなく<code translate="no">6790</code>と書く、品物の順番を変える、<code translate="no">**太字**</code>の記号を使うことがあります。これらは正常です。品物と数量をPNGと比べましょう。</p>
 <h2 id="checkpoint">記録と次のステップ<a class="headerlink" href="#checkpoint" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>Week 6を終える前に記録を確認します。</p>
 <p>元の2つの結果、要求と結果のID、基準のPASS、数値変更での検証失敗、ゼロ除算の観察を残します。件数だけでは不十分な理由も説明します。<strong>次へ：</strong><a href="../week-6-completion/">Week 6の完了確認と用語集</a>。</p>
 <p><em>原典：<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/document_analysis_agent">Hugging Face LangGraph</a>.</em></p>
 

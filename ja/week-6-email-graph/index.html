@@ -2251,9 +2251,11 @@
 <p><strong>目標：</strong>オフラインのメール処理を少しずつ作り、その都度試します。先に<a href="../week-6-first-graph/">レッスン25</a>を終えてください。</p>
 <p><strong>ファイルの役割：</strong><code translate="no">my_email_graph.py</code>は<code translate="no">assets/emails.json</code>の架空のメールを語句ルールで分類し、経路と確認用の返信案を表示します。LLM、キー、送信、受信箱へのアクセスは不要です。既存の記録を残し、<code translate="no">requirements.txt</code>の隣に作成します。同名のファイルがある場合は別名で保存してから始めます。</p>
 <h2 id="observe">経路を予測する<a class="headerlink" href="#observe" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>各メールがどの経路を通るかを予測します。</p>
 <p>正当なメールは読み取り、分類、返信案、通知の模擬の順です。迷惑メールは迷惑メール処理で終了します。緊急のサンプルも今は正当なメールの経路です。専用の分岐はまだありません。<code translate="no">--case</code>や<code translate="no">--mode</code>の引数なしで、<strong>3つとも実行</strong>します。</p>
 <p><code translate="no">evidence.md</code>の<strong>26 — Email routing</strong>に予測を書きます。完成前にも短い確認を行います。</p>
 <h2 id="layout">ファイルの構造<a class="headerlink" href="#layout" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>字下げを間違えないように、各部分を書く場所を確認します。</p>
 <p>ノード関数は左端から定義します。<code translate="no">build_graph</code>の内部には登録と接続だけを置きます。関数の中に別の関数は定義しません。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>def classify_email(...):
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    return updates
@@ -2264,6 +2266,7 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    return builder.compile()
 </code></pre></div>
 <h2 id="state">ステップ 1 — メールと判定を保持する<a class="headerlink" href="#state" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>1通のメールについて保持するデータを決めます。まだ処理は動きません。</p>
 <p><code translate="no">requirements.txt</code>と同じ場所に<strong><code translate="no">my_email_graph.py</code></strong>を新規作成し、最初のブロックを保存します。</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 1 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="sd">"""Offline email routing. Run with: python my_email_graph.py"""</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2288,6 +2291,7 @@
 </code></pre></div>
 <p><strong>表示の目安：</strong>何も表示されません。出力もエラーもなければ、このステップは成功です。</p>
 <h2 id="classify">ステップ 2 — 読み取りと分類<a class="headerlink" href="#classify" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>関数を2つ書きます。1つはメールを読み、もう1つは迷惑メールかどうかを判断します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 2 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">read_email</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">EmailState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reading:"</span><span class="p">,</span> <span class="n">state</span><span class="p">[</span><span class="s2">"email"</span><span class="p">][</span><span class="s2">"subject"</span><span class="p">])</span>
@@ -2317,6 +2321,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True
 </code></pre></div>
 <h2 id="actions">ステップ 3 — 処理と分岐ラベルを追加する<a class="headerlink" href="#actions" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>迷惑メールと通常のメールの処理を書き、経路のラベルを選びます。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 3 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">handle_spam</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">EmailState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"visited"</span><span class="p">:</span> <span class="n">state</span><span class="p">[</span><span class="s2">"visited"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"handle_spam"</span><span class="p">]}</span>
@@ -2348,6 +2353,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>spam
 </code></pre></div>
 <h2 id="edges">ステップ 4 — 接続して1通を試す<a class="headerlink" href="#edges" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>すべての関数を1つのグラフにつなぎ、メールを1通試します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 4 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">(</span><span class="n">classifier</span><span class="o">=</span><span class="n">classify_email</span><span class="p">,</span> <span class="n">drafter</span><span class="o">=</span><span class="n">draft_response</span><span class="p">):</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">EmailState</span><span class="p">)</span>
@@ -2387,6 +2393,7 @@
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>['read_email', 'classify_email', 'draft_response', 'notify_mr_wayne']
 </code></pre></div>
 <h2 id="main">ステップ 5 — 3つのサンプルを実行する<a class="headerlink" href="#main" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メールを3通とも実行し、経路を比べます。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 5 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">samples</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ASSETS</span> <span class="o">/</span> <span class="s2">"emails.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
@@ -2428,6 +2435,7 @@
 <h2 id="run">オフライン全体の実行<a class="headerlink" href="#run" title="この見出しへのリンク">&para;</a></h2>
 <p>最後の動作確認でファイル全体を実行します。表示結果を見てから次の検証へ進みます。</p>
 <h2 id="modify">結果を比べて入力を変える<a class="headerlink" href="#modify" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メールの件名を1つ変え、経路が変わることを確認します。</p>
 <p>legitimateとurgentは<code translate="no">notify_mr_wayne</code>で、spamは<code translate="no">handle_spam</code>で終わり返信案がないことを確認します。3つの経路を<strong>26 — Email routing</strong>に記録します。</p>
 <p>同じ場所に<strong><code translate="no">check_my_email.py</code></strong>を作成します。配布データは変えず、正当なメールのコピーの件名を変えて迷惑メールになるか確認します。LLMは使いません。</p>
 <div class="highlight"><span class="filename">check_my_email.py</span><pre><span></span><code translate="no"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2452,6 +2460,7 @@
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>CHANGED INPUT PATH: read_email -&gt; classify_email -&gt; handle_spam
 </code></pre></div>
 <h2 id="challenge">任意の課題：緊急用の分岐<a class="headerlink" href="#challenge" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>さらに練習したい場合は、緊急メール用の新しい経路を1つ加えます。</p>
 <p>同じサンプルを入力に、緊急メールだけ新しいノードを通してから返信案を作る<code translate="no">my_urgent_graph.py</code>を作成します。出力は3つの経路です。迷惑メールを優先し、基準ファイルは変えません。LLMは使いません。解答を開く前に経路を予測してください。</p>
 <details class="success">
 <summary>解答と比較</summary>
@@ -2532,10 +2541,13 @@
 </tbody>
 </table>
 <h2 id="groq">任意の実モデル：別ファイルで使う<a class="headerlink" href="#groq" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>希望する場合は、実際のGroqモデルで分類と返信案の作成を行います。</p>
+<p><strong>忘れずに：</strong>実行前に、<a href="../week-6-learning-plan/#env">自分のGroqキーを入れた<code translate="no">.env</code>を作ります</a>。</p>
 <p>先にofflineを確認します。任意のファイルは既存の.envとGroqアカウントを使い、呼び出しで利用枠を消費します。.envがない場合だけ.env.exampleをコピーし、自分のキーと利用できるモデルを設定します。キーはコードや記録に書きません。<a href="https://console.groq.com/docs/models">Groqのモデル</a>を確認してください。2026年11月24日に<code translate="no">qwen/qwen3.8-27b</code>で、英語版のコード（日本語版と同じ）を実行し、2回とも成功しました。文章は実行ごとに変わることがあり、利用できるモデルや上限も変わる場合があります。エラー時はトレースバックが表示されます。認証、モデル、JSONのエラーは、停止して原因を直します。</p>
 <p><strong>エラー429（利用が多すぎる）の場合：</strong>1分待ってから、もう1回だけ実行します。また失敗したら、停止して記録します。エラーを記録に貼る前に組織ID（<code translate="no">org_...</code>）を消してください。配布ヘルパーが返答を400トークンまでに制限しているため、自分で変更する必要はありません。</p>
 <p><strong>役割：</strong>my_email_groq.pyは既存のメールグラフでモデルに分類と返信案を任せます。送信はしません。パーサーはこの任意の部分だけで使い、実際のJSON応答を分岐前に検証します。</p>
 <h2 id="live-1">ステップ 1 — インポートと厳密なJSON検証<a class="headerlink" href="#live-1" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>モデルの回答を確認する処理を書きます。不正な回答ならプログラムが止まります。</p>
 <p><code translate="no">requirements.txt</code>と同じ場所に<strong><code translate="no">my_email_groq.py</code></strong>を新規作成し、最初のブロックを保存します。</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 1 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="sd">"""Optional Groq email nodes; run only after configuring your own .env."""</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2559,6 +2571,7 @@
 <p><code translate="no">parse_classification</code>は、グラフで使う前にモデルの回答を確認します。<code translate="no">json.loads</code>はJSONの文字列をPythonの辞書にします。<code translate="no">type(...) is not bool</code>は、引用符付きの<code translate="no">"false"</code>を拒否します。Pythonではこの文字列が真として扱われるためです。不正な回答なら、誤った経路へ進まずに停止します。</p>
 </details>
 <h2 id="live-2">ステップ 2 — モデル用ノード<a class="headerlink" href="#live-2" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>モデルに頼む関数を2つ書きます。1つは分類、もう1つは返信案の作成です。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 2 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">classify_with_model</span><span class="p">(</span><span class="n">state</span><span class="p">):</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">get_llm</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">response_format</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"json_object"</span><span class="p">})</span><span class="o">.</span><span class="n">invoke</span><span class="p">([</span>
@@ -2582,6 +2595,7 @@
 <p>各関数はノードで、モデルを<strong>1回</strong>呼び出します。SystemMessageは仕事の指示、HumanMessageはメールです。パーサーがJSONを必要とするため、<code translate="no">response_format</code>でJSONを求めます。各関数は変更した状態の項目だけを返します。</p>
 </details>
 <h2 id="live-3">ステップ 3 — 2通を実行する<a class="headerlink" href="#live-3" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>通常のメールと迷惑メールを1通ずつ、モデルで実行します。</p>
 <p>同じファイルの末尾へ追加し、保存します。関数の定義は左端から書き、関数の内部だけを字下げします。</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 3 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    <span class="n">samples</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ASSETS</span> <span class="o">/</span> <span class="s2">"emails.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
@@ -2605,6 +2619,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>my_email_groq.py
 </code></pre></div>
 <h3 id="live-output">実行結果を確認する<a class="headerlink" href="#live-output" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>ここですること：</strong>自分の結果を例と比べ、返信案の問題を探します。</p>
 <p>テスト時の出力を短くした例です（<code translate="no">...</code>は省略）。返信案の文章は変わることがあります。<code translate="no">IS_SPAM</code>と<code translate="no">PATH</code>を比べましょう。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>--- LEGITIMATE ---
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>Reading: Meeting at Wayne Enterprises
@@ -2628,6 +2643,7 @@
 <p>依頼を<strong>転送した</strong>（forwarded）と書いていますが、何も送信も転送もしていません。また、予定を確認して連絡すると<strong>約束</strong>していますが、プログラムはどちらも行いません。約束を作らないよう指示しても、モデルは作りました。プロンプトはお願いであり、保証ではありません。だから人が確認する必要があります。</p>
 </details>
 <h2 id="checkpoint">記録と次のステップ<a class="headerlink" href="#checkpoint" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>次のレッスンの前に記録を確認します。</p>
 <p>3つの経路、件名変更後の結果、分類名と経路ラベルの違いの説明を残します。<strong>次へ：</strong><a href="../week-6-tool-agent/">27 · ツールを使うアルフレッド</a>。</p>
 <p><em>原典：<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face LangGraph</a>.</em></p>
 

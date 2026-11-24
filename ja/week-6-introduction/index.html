@@ -2308,6 +2308,7 @@
 <p>AIアプリケーションではモデルやツールを呼び出せます。今回は、<strong>複数の処理が必要な仕事で、次に何を実行するかをどう決め、必要な情報をどう引き継ぐか</strong>を考えます。</p>
 <p><strong>このページで行うこと：</strong>例を読み、小さな処理の流れを描き、<code translate="no">evidence.md</code>の24の欄に説明を書きます。最初のプログラムの作成と実行は<a href="../week-6-first-graph/">レッスン25</a>で行います。フォルダと環境の準備は<a href="../week-6-learning-plan/">学習計画</a>を参照してください。</p>
 <h2 id="what-is-langgraph">1. LangGraphとは何か<a class="headerlink" href="#what-is-langgraph" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>LangGraphとは何か、何ではないかを学びます。</p>
 <p><strong>LangGraphは、複数の処理をつないで動かすプログラムを作るためのフレームワークです。</strong> フレームワークとは、アプリケーションを作るための構造や道具を提供するライブラリです。この授業ではPythonから使います。</p>
 <p>個々の処理、各処理で使う情報、処理同士をつなぐルールは自分で定義します。LangGraphは、その接続に従って処理を実行し、途中の情報を引き継ぎます。</p>
 <p><strong>ワークフロー</strong>とは、仕事を終えるための処理の流れです。メールへの対応なら、メールを読む、迷惑メールか判断する、返信案を作る、といった処理があります。<strong>グラフ</strong>は、これらの処理と接続を表します。ここでいうグラフは数値の変化を示す図ではなく、処理がどうつながっているかを表すものです。</p>
@@ -2339,6 +2340,7 @@
 </tbody>
 </table>
 <h2 id="why-workflow">2. まず仕事の流れを考える<a class="headerlink" href="#why-workflow" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メールの仕事を手順に分け、判断する場所を見つけます。</p>
 <p>アルフレッドというアシスタントが、架空のメールを整理するとします。次のように動いてほしいと考えます。</p>
 <ol>
 <li>メールを読む。</li>
@@ -2359,6 +2361,7 @@
 <p>分類が判断の分かれ目です。迷惑メールは上の経路を進んで終了します。確認は下の経路にあるため、迷惑メールでは実行しません。</p>
 </details>
 <h2 id="when-to-use">3. LangGraphはいつ使う？<a class="headerlink" href="#when-to-use" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>LangGraphが役立つときと、普通のPythonで足りるときを学びます。</p>
 <h3 id="_1">制御と自由<a class="headerlink" href="#_1" title="この見出しへのリンク">&para;</a></h3>
 <p>AIアプリケーションでは、次の2つのバランスを考えます。</p>
 <ul>
@@ -2476,6 +2479,7 @@
 <p><strong>LangChainとの違いは？</strong>LangChainはモデルやツールを呼び出すための共通部品を提供します。LangGraphは処理の順番を管理します。別々のパッケージですが、一緒によく使われます。</p>
 <p><strong>覚えておこう：</strong>仕事を、判断を含む箱と矢印で描けるなら、LangGraphは良い選択です。</p>
 <h2 id="model-and-graph">4. モデルとワークフローの役割を分ける<a class="headerlink" href="#model-and-graph" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>Python、モデル、LangGraphの仕事の違いを確認します。</p>
 <p>モデルの呼び出しと、処理をつなぐ接続には別々の役割があります。</p>
 <table>
 <thead>
@@ -2506,6 +2510,7 @@
 <p>モデルが分類を返しても、それだけでプログラムが自動的に別の処理へ移るわけではありません。分類結果を使って経路を選ぶルールを、自分でグラフに定義する必要があります。</p>
 <p>最初の演習ではPythonの固定ルールで判断し、APIキーなしで流れを確認します。その後、分類をモデルに任せても、進める経路を定義するのはグラフです。モデルを使うと処理の中身は変わりますが、仕事の流れを定義する必要はなくなりません。</p>
 <h2 id="vocabulary">5. 4つの基本要素<a class="headerlink" href="#vocabulary" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>ノード、状態、エッジ、グラフの4つの言葉を学びます。</p>
 <p>メール処理の各部分に、LangGraphで使う名前をつけてみましょう。</p>
 <h3 id="_5">ノード：仕事を行う処理<a class="headerlink" href="#_5" title="この見出しへのリンク">&para;</a></h3>
 <p><strong>ノード（node）</strong>は、通常はPython関数で書く1つの処理です。現在の情報を受け取り、変更した情報を返します。「メールを分類する」と「返信案を作る」は仕事が違うため、別々のノードです。</p>
@@ -2518,6 +2523,7 @@
 <h3 id="_8">グラフ：処理と接続の全体<a class="headerlink" href="#_8" title="この見出しへのリンク">&para;</a></h3>
 <p><strong>グラフ（graph）</strong>は、ノード、状態の定義、接続をまとめた、実行できる処理の流れです。<code translate="no">START</code>と<code translate="no">END</code>は開始と終了の目印であり、自分で処理関数を書く必要はありません。</p>
 <h2 id="state-example">6. 1通のメールで情報の変化を追う<a class="headerlink" href="#state-example" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>1通のメールを追い、各処理の後にプログラムが何を知っているかを見ます。</p>
 <p>入力が会議の日程を相談するメールだったとします。各段階で分かっている情報を追います。</p>
 <table>
 <thead>
@@ -2557,6 +2563,7 @@
 <p>元のメールは残り、分類は迷惑メールで、返信案は未作成です。迷惑メールの処理に、返信案の作成ノードは必要ありません。</p>
 </details>
 <h2 id="routes">7. 前の処理へ戻ることもある<a class="headerlink" href="#routes" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>前の処理へ戻る方法と、止まる方法を見ます。</p>
 <p>1回通過して終わるだけでなく、処理を繰り返す仕事もあります。例えばアシスタントが計算ツールを要求し、計算結果を受け取ってから回答する場合です。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Start --&gt; Assistant --tool requested--&gt; Tool
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>              ^                         |
@@ -2567,9 +2574,11 @@
 <p>Assistantはアシスタント、Toolはツールです。戻りの矢印が<strong>ループ</strong>を作ります。ツールの実行後、アシスタントは結果をメッセージ履歴で受け取り、もう一度処理します。停止する条件も必要です。ツール要求がなければ終了へ進みます。プログラムではステップ数にも上限を設け、誤った動作で延々と続かないようにします。</p>
 <p>実装はレッスン27で行います。今は戻りの矢印と出口を見つけてください。ツール呼び出し用のAPIを覚える必要はありません。</p>
 <h2 id="compare">8. これまでの学習とつなげる<a class="headerlink" href="#compare" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>Week 5で学んだことと今週の内容をつなげます。</p>
 <p>第5週のLlamaIndexワークフローでは、ある処理がイベントを作り、それを別の処理が受け取る形で接続しました。今回は、ノード同士を明示的につなぎ、共有する状態を定義します。どちらも複数の処理を整理する仕組みですが、接続を表す方法が異なります。</p>
 <p>LlamaIndexの構文を覚えていなくても、今週の最初のグラフは理解できます。<strong>各処理で何をするか、どんなデータが必要か、次に何を実行するか</strong>の3点に注目してください。</p>
 <h2 id="observe">9. 最初の小さなグラフを設計する<a class="headerlink" href="#observe" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>レッスン25でコードにする小さなグラフを描きます。</p>
 <p>メールの判断やツールを追加する前に、挨拶を書く、その後で準備ができたことを伝える1文を追加する、という2つの処理を作ります。経路を単純にして、まず基本要素を確認します。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>START --&gt; Write greeting --&gt; Add readiness sentence --&gt; END
 </code></pre></div>
@@ -2608,6 +2617,7 @@
 <p>挨拶は名前の入力を使うため変わります。矢印は常に同じ2つの処理を同じ順番で動かすので変わりません。入力データを変えるだけで、グラフの接続が変わるわけではありません。</p>
 </details>
 <h2 id="check">10. 理解度チェック<a class="headerlink" href="#check" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>5つの質問に答え、理解を確認します。</p>
 <p><code translate="no">evidence.md</code>の24の欄に挨拶の図を入れ、次の質問に答えてください。</p>
 <ol>
 <li>LangGraphは何を管理し、関数やモデルはどんな仕事をしますか？</li>

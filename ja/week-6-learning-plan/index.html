@@ -1606,6 +1606,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Python環境を準備する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        忘れずに：Groqキーを入れた.envを作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1930,6 +1947,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Python環境を準備する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        忘れずに：Groqキーを入れた.envを作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1975,6 +2009,7 @@
 <p><strong>目標：</strong>LLMを追加する前に、グラフの基本を理解します。共有状態（state）を保持し、ノードを実行し、次にどのノードへ進むかを制御できるようになります。</p>
 <p>今週は<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">Hugging Face Agents Course Unit 2.3 — LangGraph</a>を、学生のPCで動くPythonプログラムにアレンジします。<strong>Python 3.11、VS Code、専用の<code translate="no">week06-exercises</code>フォルダ</strong>を使用します。最初の演習は<strong>オフライン</strong>で動くため、APIキーもGroqのトークンも必要ありません。レッスン26と27では、オフラインでの確認から始めて、アルフレッドのメール処理とツールのループを作ります。</p>
 <h2 id="route">学習の順番<a class="headerlink" href="#route" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>今週のページと、進む順番を確認します。</p>
 <table>
 <thead>
 <tr>
@@ -2018,6 +2053,7 @@
 </table>
 <p>各ページの確認を終えてから次に移ります。レッスン24では説明を読んで処理の流れを図にし、25〜27では手順に沿って自分のファイルを作成してから実行し、一部を変更します。</p>
 <h2 id="starter">1. 学生用スターターを用意する<a class="headerlink" href="#starter" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>必要なファイルをダウンロードし、正しいフォルダに置きます。</p>
 <p><a class="md-button md-button--primary" href="../downloads/week06-starter.zip">Week 6 学生用スターターをダウンロード</a></p>
 <p>ZIPを展開し、既存の演習フォルダと同じ<code translate="no">agent-course</code>の中に<code translate="no">week06-exercises</code>を置きます。スターターには<strong>必要なパッケージの指定と練習用データ</strong>が入っています。完成した<code translate="no">my_*.py</code>プログラムは入っていません。各レッスンで自分で作成します。</p>
 <table>
@@ -2038,7 +2074,7 @@
 </tr>
 <tr>
 <td><code translate="no">.env.example</code></td>
-<td>後で使うAPIキー設定の見本。今はキー不要。</td>
+<td><code translate="no">.env</code>ファイルの見本。<code translate="no">.env</code>はGroqのプログラムだけで必要。</td>
 </tr>
 <tr>
 <td><code translate="no">assets/emails.json</code></td>
@@ -2050,15 +2086,38 @@
 </tr>
 </tbody>
 </table>
-<p><strong>スターター更新日：2026年11月24日。</strong>これより前の版のZIPをダウンロードした場合：</p>
+<p><strong>Week 6を初めてダウンロードする場合：</strong>ZIPを展開し、<strong>2. Python環境を準備する</strong>へ進みます。置き換えるファイルはありません。</p>
+<details class="info">
+<summary>2026年11月24日以前（24日を含む）にダウンロードした人だけ：2つのファイルを更新する</summary>
+<p>スターターの2つのファイルが変わりました。自分で作ったファイルはそのまま使います。</p>
 <ol>
-<li>新しいZIPを作業フォルダへ上書き展開せず、別の場所に展開します。</li>
-<li><strong><code translate="no">week06_common.py</code></strong>と<strong><code translate="no">assets/wayne_training_note.txt</code></strong>を<code translate="no">week06-exercises</code>へコピーし、古いファイルと置き換えます。</li>
-<li>自分の<code translate="no">my_*.py</code>、<code translate="no">check_my_*.py</code>、<code translate="no">evidence.md</code>、<code translate="no">.env</code>、<code translate="no">.venv</code>は残します。ほかに足りないスターターファイルがあれば追加します。</li>
+<li>ZIPをもう一度ダウンロードします。今のフォルダへ上書きせず、<strong>ダウンロード</strong>フォルダの中に展開します。これが<strong>新しいフォルダ</strong>です。</li>
+<li>次の2つのファイルを、<strong>新しいフォルダ</strong>から<strong>今使っているフォルダ</strong>（<code translate="no">agent-course/week06-exercises</code>）の同じ場所へコピーします。確認が出たら<strong>置き換える</strong>を選びます。</li>
 </ol>
-<p>確認：<code translate="no">week06_common.py</code>に<code translate="no">max_tokens=400</code>があれば新しい版です。</p>
+<table>
+<thead>
+<tr>
+<th>新しいフォルダからコピー</th>
+<th>今使っているフォルダへ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no">week06_common.py</code></td>
+<td><code translate="no">week06_common.py</code></td>
+</tr>
+<tr>
+<td><code translate="no">assets/wayne_training_note.txt</code></td>
+<td><code translate="no">assets/wayne_training_note.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>コピーするのはこの2つだけです。<code translate="no">assets</code>フォルダ全体や、自分の<code translate="no">my_*.py</code>、<code translate="no">check_my_*.py</code>、<code translate="no">evidence.md</code>、<code translate="no">.env</code>、<code translate="no">.venv</code>は置き換えません。</p>
+<p><strong>確認：</strong>今使っているフォルダの<code translate="no">week06_common.py</code>を開きます。<code translate="no">max_tokens=400</code>があれば新しい版です。</p>
+</details>
 <p><code translate="no">my_*.py</code>のプログラムはレッスン25〜27で作成します。</p>
 <h2 id="environment">2. Python環境を準備する<a class="headerlink" href="#environment" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>Week 6専用のPython環境を作り、パッケージを入れます。</p>
 <p><strong>VS Code → File → Open Folder</strong>から<code translate="no">week06-exercises</code>を開き、ターミナルを表示します。パッケージのインストールは、このフォルダで一度だけ行います。</p>
 <p><strong>Macのターミナル</strong>（別の場所に保存した場合はパスを変更してください）：</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/agent-course/week06-exercises
@@ -2076,17 +2135,38 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python -m pip check
 </code></pre></div>
 <p>すでに仮想環境がある場合は、作成を省略し有効化だけ行います。レッスン24〜27の必須オフライン確認には、<code translate="no">.env</code>の編集もGroqキーも不要です。任意の実モデル確認では、キーとモデルの設定が必要です。pipの更新通知はエラーではありません。</p>
+<h3 id="env">忘れずに：Groqキーを入れた<code translate="no">.env</code>を作る<a class="headerlink" href="#env" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>ここですること：</strong>Groqのプログラムが使えるように、キーを自分だけのファイルに保存します。</p>
+<p><strong>Groqのプログラム</strong>（<code translate="no">my_email_groq.py</code>と<code translate="no">my_document_groq.py</code>）の前に必要です。オフラインのプログラムには不要です。</p>
+<p>すでに<code translate="no">.env</code>がある場合は残し、キーだけを確認します。ない場合は、<code translate="no">week06-exercises</code>のターミナルで見本をコピーします。</p>
+<p><strong>Macのターミナル：</strong></p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cp<span class="w"> </span>-n<span class="w"> </span>.env.example<span class="w"> </span>.env
+</code></pre></div>
+<p><strong>Windowsのコマンドプロンプト：</strong></p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> .env <span class="k">copy</span> .env.example .env
+</code></pre></div>
+<p>VS Codeで<strong><code translate="no">.env</code></strong>を開きます。<code translate="no">paste_your_key_here</code>を、<a href="https://console.groq.com/keys">Groq API Keys</a>で取得した<strong>自分の</strong>キーに置き換えて保存します。</p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GROQ_API_KEY=paste_your_key_here
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>GROQ_MODEL=qwen/qwen3.8-27b
+</code></pre></div>
+<ul>
+<li>ファイル名は<code translate="no">.env</code>です。<code translate="no">.env.txt</code>ではありません。<code translate="no">week06_common.py</code>と同じ場所に置きます。</li>
+<li>キーは<code translate="no">.env.example</code>ではなく、<code translate="no">.env</code>に書きます。</li>
+<li><code translate="no">.env</code>とキーは共有しません。キーをコードや<code translate="no">evidence.md</code>に貼りません。</li>
+</ul>
 <h2 id="evidence">3. 実際の動作を記録する<a class="headerlink" href="#evidence" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>メモと結果を書くファイルを1つ作ります。</p>
 <p><code translate="no">requirements.txt</code>と同じ場所に<code translate="no">evidence.md</code>を作り、次の見出しを保存してください。すでにファイルがある場合は記録を残し、足りない見出しだけを追加してください。</p>
-<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gh"># Week 6 — Evidence</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gu">## 24 — Concept sketch</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gu">## 25 — My graph, output and one modification</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gu">## 26 — Email routing</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gu">## 27 — Tool calls and loops</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gu">## Reflection</span>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gh"># Week 6 — Evidence</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="gu">## 24 — Concept sketch</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="gu">## 25 — My graph, output and one modification</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="gu">## 26 — Email routing</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="gu">## 27 — Tool calls and loops</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="gu">## Reflection</span>
 </code></pre></div>
 <p>見出しは英語のままで構いません。説明・考察は日本語で書けます。サイトは進捗を自動保存しないため、コードと実行結果をPCに残してください。<code translate="no">.env</code>の中身やAPIキーは記録しないでください。</p>
 <h2 id="workflow">4. 予測・実行・確認・説明<a class="headerlink" href="#workflow" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>どの演習でも繰り返す4つの行動を確認します。</p>
 <p>毎回、まず結果を<strong>予測</strong>し、プログラムを<strong>実行</strong>し、表示された経路を<strong>確認</strong>して、その理由を<strong>説明</strong>します。回答文が正しく見えても、期待したノードを通ったとは限りません。実際の<code translate="no">PATH</code>を確認します。</p>
 <p><strong>開始：</strong><a href="../week-6-introduction/">24 · LangGraph入門</a></p>
 <p><em>原典：<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">HF Unit 2.3</a>。練習用データは独自に作成した架空の内容です。スターターの<code translate="no">NOTICE.md</code>も参照してください。</em></p>

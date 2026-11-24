@@ -2040,6 +2040,7 @@
 <h1 id="week-6-first-graph">25 · 最初のLangGraphを作る<a class="headerlink" href="#week-6-first-graph" title="この見出しへのリンク">&para;</a></h1>
 <p><strong>目標：</strong>状態、ノード、エッジ、実行部分を少しずつ書き足して、挨拶のグラフを自分で作ります。作業場所は<code translate="no">week06-exercises</code>フォルダです。以下の手順で<code translate="no">my_hello_graph.py</code>を新規作成してください。</p>
 <h2 id="predict">始める前に予測する<a class="headerlink" href="#predict" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>コードを書く前に、グラフを見て結果を予測します。</p>
 <p>作るグラフは次の形です。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>START → greet → finish → END
 </code></pre></div>
@@ -2051,6 +2052,7 @@
 <p>finishが実行されなければ文章は<code translate="no">Good evening, Bruce.</code>だけで、経路は<code translate="no">greet</code>です。準備完了の文は追加されません。</p>
 </details>
 <h2 id="state">ステップ1 — 共有状態を定義する<a class="headerlink" href="#state" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>プログラムが保持するデータを決めます。</p>
 <p><strong>このファイルの役割：</strong><code translate="no">my_hello_graph.py</code>は名前を入力として受け取り、2つのPython関数を実行し、挨拶文と通過したノードをターミナルに表示します。LLMは使いません。</p>
 <p>VS Codeの<strong>File → New Text File</strong>を選び、<code translate="no">requirements.txt</code>と同じ場所に<strong><code translate="no">my_hello_graph.py</code></strong>という名前で保存します。最初に次のコードを貼り付けてください。</p>
 <div class="highlight"><span class="filename">my_hello_graph.py — start here</span><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
@@ -2067,6 +2069,7 @@
 <p><code translate="no">name</code>は相手の名前、<code translate="no">message</code>は作成中の文章、<code translate="no">visited</code>は実行したノード名のリストです。どのノードを通ったかが目に見えるよう、今回はリストを自分で更新します。</p>
 </details>
 <h2 id="nodes">ステップ2 — 2つのノードを追加する<a class="headerlink" href="#nodes" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>関数を2つ書きます。それぞれ1つの仕事をします。</p>
 <p><strong>同じファイルの末尾</strong>に次を追加します。ステップ1のコードは消さないでください。</p>
 <div class="highlight"><span class="filename">Append below GreetingState</span><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">GreetingState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="p">{</span>
@@ -2087,6 +2090,7 @@
 <p>毎回すべての状態を作り直す必要はありません。LangGraphが返された辞書の内容を現在の状態に反映します。この例では<code translate="no">message</code>と<code translate="no">visited</code>だけを更新します。リストを直接書き換えず、新しいリストを作っています。</p>
 </details>
 <h2 id="edges">ステップ3 — ノードをつなぐ<a class="headerlink" href="#edges" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>どの関数を先に、どの関数を次に実行するかをLangGraphに伝えます。</p>
 <p>さらにファイルの末尾へ、グラフを組み立てる関数を追加します。</p>
 <div class="highlight"><span class="filename">Append below finish</span><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">():</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">GreetingState</span><span class="p">)</span>
@@ -2107,6 +2111,7 @@
 <p>greetからfinishへのエッジだけを取り除くと、STARTからgreetへは進めますがfinishは実行されません。文章は<code translate="no">Good evening, Bruce.</code>、経路は<code translate="no">greet</code>です。続ける前に接続を戻します。</p>
 </details>
 <h2 id="run">ステップ4 — 実行して状態を確認する<a class="headerlink" href="#run" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>Bruceという名前でグラフを実行し、結果を見ます。</p>
 <p>最後のコードをファイル末尾へ追加します。</p>
 <div class="highlight"><span class="filename">Append at the bottom</span><pre><span></span><code translate="no"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">graph</span> <span class="o">=</span> <span class="n">build_graph</span><span class="p">()</span>
@@ -2131,6 +2136,7 @@
 </code></pre></div>
 <p>表示のラベルは、追加した2つの<code translate="no">print()</code>が出力します。<code translate="no">MESSAGE</code>は状態にある最後の文章、<code translate="no">PATH</code>は<code translate="no">visited</code>に記録した関数名を順につないだものです。予測した経路と、表示の各部分を比べましょう。違いがあれば、ノード名やエッジの向きを確認してください。最初のグラフは<strong>Groqのトークンを使いません</strong>。</p>
 <h2 id="modify">ステップ5 — 1か所だけ変更する<a class="headerlink" href="#modify" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>名前だけを変え、何が変わるかを見ます。</p>
 <p><code translate="no">my_hello_graph.py</code>の<code translate="no">main()</code>にある次の部分を探します。</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Bruce"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"visited"</span><span class="p">:</span> <span class="p">[]}</span>
 </code></pre></div>
@@ -2164,6 +2170,7 @@
 </tbody>
 </table>
 <h2 id="checkpoint">完了確認<a class="headerlink" href="#checkpoint" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>ここですること：</strong>次のレッスンの前に記録を確認します。</p>
 <p><code translate="no">evidence.md</code>には、最初の実行結果2行、名前を変えた後の結果2行、そして次の質問への回答を残してください。</p>
 <ol>
 <li>状態を定義している部分はどこですか？</li>

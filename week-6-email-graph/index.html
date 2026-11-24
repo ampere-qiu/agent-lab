@@ -2251,9 +2251,11 @@
 <p><strong>Goal:</strong> build and test an offline email workflow one part at a time. Finish <a href="../week-6-first-graph/">Lesson 25</a>.</p>
 <p><strong>Purpose:</strong> <code translate="no">my_email_graph.py</code> reads the fictional emails in <code translate="no">assets/emails.json</code>, classifies by phrase rules, and prints each route and any draft for review. No LLM, key, sending or inbox access is involved. Keep your existing evidence and create the file beside <code translate="no">requirements.txt</code>. Back up any existing file of the same name before starting.</p>
 <h2 id="observe">Predict the routes<a class="headerlink" href="#observe" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Guess which path each email will take.</p>
 <p>Legitimate mail should pass through reading, classification, drafting and simulated notification. Spam should stop after handling spam. The urgent sample is currently legitimate: there is no urgent-specific route yet. <strong>All three cases will run</strong>, without <code translate="no">--case</code> or <code translate="no">--mode</code> arguments.</p>
 <p>Write your prediction under <strong>26 — Email routing</strong> in <code translate="no">evidence.md</code>. You will run short checks before completing the program.</p>
 <h2 id="layout">File layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> See where each part goes, so the indentation is correct.</p>
 <p>All node functions start at the left margin. Only graph registration and connections belong inside <code translate="no">build_graph</code>. Keep every function definition separate; no function is defined inside another function.</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>def classify_email(...):
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    return updates
@@ -2264,6 +2266,7 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    return builder.compile()
 </code></pre></div>
 <h2 id="state">Step 1 — Keep the email and decisions<a class="headerlink" href="#state" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> List the data to keep for one email. Nothing runs yet.</p>
 <p>Create <strong><code translate="no">my_email_graph.py</code></strong> beside <code translate="no">requirements.txt</code> and save this first block.</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 1 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="sd">"""Offline email routing. Run with: python my_email_graph.py"""</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2288,6 +2291,7 @@
 </code></pre></div>
 <p><strong>You should see:</strong> nothing. No output and no error means this step works.</p>
 <h2 id="classify">Step 2 — Read and classify<a class="headerlink" href="#classify" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Write two functions: one reads the email, one decides if it is spam.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 2 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">read_email</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">EmailState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reading:"</span><span class="p">,</span> <span class="n">state</span><span class="p">[</span><span class="s2">"email"</span><span class="p">][</span><span class="s2">"subject"</span><span class="p">])</span>
@@ -2317,6 +2321,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>True
 </code></pre></div>
 <h2 id="actions">Step 3 — Add actions and a route label<a class="headerlink" href="#actions" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Write what happens to spam and normal mail, then choose a path label.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 3 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">handle_spam</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">EmailState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"visited"</span><span class="p">:</span> <span class="n">state</span><span class="p">[</span><span class="s2">"visited"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"handle_spam"</span><span class="p">]}</span>
@@ -2348,6 +2353,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>spam
 </code></pre></div>
 <h2 id="edges">Step 4 — Connect and test one email<a class="headerlink" href="#edges" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Join all the functions into one graph and test one email.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 4 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_graph</span><span class="p">(</span><span class="n">classifier</span><span class="o">=</span><span class="n">classify_email</span><span class="p">,</span> <span class="n">drafter</span><span class="o">=</span><span class="n">draft_response</span><span class="p">):</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">builder</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">EmailState</span><span class="p">)</span>
@@ -2387,6 +2393,7 @@
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>['read_email', 'classify_email', 'draft_response', 'notify_mr_wayne']
 </code></pre></div>
 <h2 id="main">Step 5 — Run all three samples<a class="headerlink" href="#main" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Run all three emails and compare their paths.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_graph.py — block 5 of 5</span><pre><span></span><code translate="no"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">samples</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ASSETS</span> <span class="o">/</span> <span class="s2">"emails.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
@@ -2428,6 +2435,7 @@
 <h2 id="run">Full offline run<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <p>The last checkpoint runs the complete file. Inspect the printed results before the checks below.</p>
 <h2 id="modify">Compare the results and change an input<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Change one email subject and check that its path changes.</p>
 <p>Check all three printed paths: legitimate and urgent end at <code translate="no">notify_mr_wayne</code>; spam ends at <code translate="no">handle_spam</code> and has no draft. Save all three paths in <strong>26 — Email routing</strong>.</p>
 <p>Create <strong><code translate="no">check_my_email.py</code></strong> beside your program. It changes a copy of a legitimate sample and checks that it becomes spam, without changing the fixture. It uses no LLM.</p>
 <div class="highlight"><span class="filename">check_my_email.py</span><pre><span></span><code translate="no"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2452,6 +2460,7 @@
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>CHANGED INPUT PATH: read_email -&gt; classify_email -&gt; handle_spam
 </code></pre></div>
 <h2 id="challenge">Optional challenge: an urgent route<a class="headerlink" href="#challenge" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> If you want more practice, add one new path for urgent mail.</p>
 <p>Create <code translate="no">my_urgent_graph.py</code> to route urgent mail through a new node before drafting. Input is the same samples; output is the three paths. Keep spam priority and your baseline file unchanged. No LLM is used. Predict all paths before opening the solution.</p>
 <details class="success">
 <summary>Worked solution and comparison</summary>
@@ -2532,10 +2541,13 @@
 </tbody>
 </table>
 <h2 id="groq">Optional live model: separate file<a class="headerlink" href="#groq" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> If you want, let a real Groq model classify and write the draft.</p>
+<p><strong>Do not forget:</strong> before running, <a href="../week-6-learning-plan/#env">create <code translate="no">.env</code> with your own Groq key</a>.</p>
 <p>Finish the offline checks first. These optional files use your existing <code translate="no">.env</code> and Groq account; requests consume quota. Copy <code translate="no">.env.example</code> only if <code translate="no">.env</code> does not exist. Set your own key and an available model; never put the key in code or evidence. Check <a href="https://console.groq.com/docs/models">Groq models</a>. Tested live on 2026-11-24 with <code translate="no">qwen/qwen3.8-27b</code>: this program completed successfully twice. Your wording may differ, and available models and limits can change. Errors keep their traceback. For authentication, model or JSON errors, stop and fix the cause.</p>
 <p><strong>If you see error 429 (too many requests):</strong> wait one minute, then run the command once more. If it fails again, stop and record it. Remove your organization ID (<code translate="no">org_...</code>) before pasting an error into evidence. The starter helper already limits each reply to 400 tokens, so you do not need to change anything.</p>
 <p><strong>Purpose:</strong> my_email_groq.py uses model-powered classification and drafting with the existing email graph. No sending occurs. Its parser is used only here: it validates actual model JSON before routing.</p>
 <h2 id="live-1">Step 1 — Imports and strict JSON parser<a class="headerlink" href="#live-1" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Write a check for the model answer, so a bad answer stops the program.</p>
 <p>Create <strong><code translate="no">my_email_groq.py</code></strong> beside <code translate="no">requirements.txt</code> and save this first block.</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 1 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="sd">"""Optional Groq email nodes; run only after configuring your own .env."""</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -2559,6 +2571,7 @@
 <p><code translate="no">parse_classification</code> checks the model's answer before the graph uses it. <code translate="no">json.loads</code> turns the JSON text into a Python dictionary. The <code translate="no">type(...) is not bool</code> check rejects the word <code translate="no">"false"</code> in quotes, which Python would treat as true. A bad answer stops the program instead of choosing the wrong route.</p>
 </details>
 <h2 id="live-2">Step 2 — Model-backed nodes<a class="headerlink" href="#live-2" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Write two functions that ask the model: one classifies, one drafts.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 2 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">classify_with_model</span><span class="p">(</span><span class="n">state</span><span class="p">):</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">get_llm</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">response_format</span><span class="o">=</span><span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"json_object"</span><span class="p">})</span><span class="o">.</span><span class="n">invoke</span><span class="p">([</span>
@@ -2582,6 +2595,7 @@
 <p>Each function is a node and makes <strong>one</strong> model request. The system message gives the job; the human message holds the email. <code translate="no">response_format</code> asks for JSON, because the parser needs it. Each function returns only the state items it changes.</p>
 </details>
 <h2 id="live-3">Step 3 — Run two samples<a class="headerlink" href="#live-3" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Run one normal email and one spam email with the model.</p>
 <p>Append at the bottom of the same file and save. Functions start at the left margin; only their bodies are indented.</p>
 <div class="highlight"><span class="filename">my_email_groq.py — block 3 of 3</span><pre><span></span><code translate="no"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    <span class="n">samples</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ASSETS</span> <span class="o">/</span> <span class="s2">"emails.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
@@ -2605,6 +2619,7 @@
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>my_email_groq.py
 </code></pre></div>
 <h3 id="live-output">Check your live output<a class="headerlink" href="#live-output" title="Permanent link">&para;</a></h3>
+<p><strong>What we do:</strong> Compare your result with ours and check the draft for mistakes.</p>
 <p>A shortened example from our test (<code translate="no">...</code> marks removed lines). Your draft wording may differ. Compare <code translate="no">IS_SPAM</code> and <code translate="no">PATH</code>.</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>--- LEGITIMATE ---
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>Reading: Meeting at Wayne Enterprises
@@ -2628,6 +2643,7 @@
 <p>It says the request <strong>was forwarded</strong>, but nothing was sent or forwarded. It also <strong>promises</strong> to check Mr. Wayne's availability and follow up; the program does neither. The prompt said not to invent commitments, and the model still did. A prompt is a request, not a guarantee, so a person must review the draft.</p>
 </details>
 <h2 id="checkpoint">Evidence and next step<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Check your notes before the next lesson.</p>
 <p>Keep all three email paths, your changed-input result, and explain why category and route labels differ. <strong>Next:</strong> <a href="../week-6-tool-agent/">27 · Tool-using agent</a>.</p>
 <p><em>Concepts adapted from <a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph">Hugging Face LangGraph</a>.</em></p>
 

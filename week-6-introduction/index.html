@@ -2308,6 +2308,7 @@
 <p>You already know that an AI application can call a model and use tools. This lesson asks a different question: <strong>when a task needs several steps, how do we decide what runs next and keep the information those steps need?</strong></p>
 <p><strong>Your task on this page:</strong> read the examples, draw a small workflow, and explain its steps in section 24 of <code translate="no">evidence.md</code>. You will write and run your first graph in <a href="../week-6-first-graph/">Lesson 25</a>. Use the <a href="../week-6-learning-plan/">learning plan</a> for folder and environment preparation.</p>
 <h2 id="what-is-langgraph">1. What is LangGraph?<a class="headerlink" href="#what-is-langgraph" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Learn what LangGraph is and what it is not.</p>
 <p><strong>LangGraph is a software framework for building programs whose work is organized into connected steps.</strong> A framework is a library that gives you a structure and tools for building an application. In this course, you use LangGraph from Python.</p>
 <p>You define the individual steps, the information available to them, and the rules connecting them. LangGraph then runs those steps according to your connections and carries the information through the workflow.</p>
 <p>A <strong>workflow</strong> is the sequence of actions needed to complete a task. For example, handling an email might require reading it, deciding whether it is spam, and preparing a reply. A <strong>graph</strong> describes those actions and their connections. Here, “graph” means a network of connected steps, not a chart of numerical results.</p>
@@ -2339,6 +2340,7 @@
 </tbody>
 </table>
 <h2 id="why-workflow">2. Start with a task, not an API<a class="headerlink" href="#why-workflow" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Turn an email task into steps and find where a choice is made.</p>
 <p>Imagine an assistant called Alfred sorting fictional emails. We want these behaviors:</p>
 <ol>
 <li>Read an email.</li>
@@ -2359,6 +2361,7 @@
 <p>Classification is the decision point. Spam follows the upper route and ends. Review belongs to the lower route, so it does not run for spam.</p>
 </details>
 <h2 id="when-to-use">3. When should I use LangGraph?<a class="headerlink" href="#when-to-use" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Learn when LangGraph helps and when plain Python is enough.</p>
 <h3 id="control-or-freedom">Control or freedom?<a class="headerlink" href="#control-or-freedom" title="Permanent link">&para;</a></h3>
 <p>Every AI application balances two things:</p>
 <ul>
@@ -2472,6 +2475,7 @@
 <p><strong>What about LangChain?</strong> LangChain provides common building blocks for calling models and tools. LangGraph organizes the order of the steps. They are separate packages, often used together.</p>
 <p><strong>Remember:</strong> if you can draw your task as boxes and arrows with decisions, LangGraph is a good choice.</p>
 <h2 id="model-and-graph">4. Separate the model from the workflow<a class="headerlink" href="#model-and-graph" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> See which jobs belong to Python, the model and LangGraph.</p>
 <p>A model call and a workflow connection have different jobs.</p>
 <table>
 <thead>
@@ -2502,6 +2506,7 @@
 <p>A model's classification does not automatically send the program to another step. Your graph must include a routing rule that uses that classification.</p>
 <p>For our first exercises, ordinary Python rules will make decisions so you can inspect the workflow without an API key. Later, a model can produce the classification while the graph still defines the allowed routes. Using a model changes how a step does its work; it does not remove the need to define the workflow.</p>
 <h2 id="vocabulary">5. The four building blocks<a class="headerlink" href="#vocabulary" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Learn four words: node, state, edge and graph.</p>
 <p>We can now give names to the parts of the email workflow.</p>
 <h3 id="node-a-step-that-does-work">Node: a step that does work<a class="headerlink" href="#node-a-step-that-does-work" title="Permanent link">&para;</a></h3>
 <p>A <strong>node</strong> is a processing step, usually a Python function. It receives the current information and can return changes to that information. “Classify email” and “prepare draft” are two different nodes because they do different jobs.</p>
@@ -2514,6 +2519,7 @@
 <h3 id="graph-the-steps-and-connections-together">Graph: the steps and connections together<a class="headerlink" href="#graph-the-steps-and-connections-together" title="Permanent link">&para;</a></h3>
 <p>The <strong>graph</strong> combines the nodes, state definition, and connections into a workflow that can run. <code translate="no">START</code> and <code translate="no">END</code> mark where execution begins and ends. They are markers, not processing functions you must write.</p>
 <h2 id="state-example">6. Follow the information through one email<a class="headerlink" href="#state-example" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Follow one email and see what the program knows after each step.</p>
 <p>Suppose the input email asks to arrange a meeting. Follow what is known at each point:</p>
 <table>
 <thead>
@@ -2553,6 +2559,7 @@
 <p>The email is still present, the classification is spam, and no draft has been written. Handling spam does not require running the drafting node.</p>
 </details>
 <h2 id="routes">7. A workflow can return to an earlier step<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> See how a program can go back to a step, and how it stops.</p>
 <p>Some tasks need a repeated action rather than a single pass. An assistant might request a calculator tool, inspect its result, and then answer.</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Start --&gt; Assistant --tool requested--&gt; Tool
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>              ^                         |
@@ -2563,9 +2570,11 @@
 <p>The return arrow forms a <strong>loop</strong>. After a tool runs, the assistant gets another turn with its result in the message history. A stopping condition is necessary: when the assistant has no more tool requests, the workflow exits. In code, we also set a step limit so a faulty workflow cannot continue indefinitely.</p>
 <p>You will build this in Lesson 27. For now, identify the return arrow and the exit. You do not need to know the tool-calling API yet.</p>
 <h2 id="compare">8. Connect this to what you already know<a class="headerlink" href="#compare" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Connect this week to what you learned in Week 5.</p>
 <p>In Week 5, LlamaIndex workflows connected steps using events: a step could produce an event that another step handled. Here you will explicitly connect nodes and define the state they share. Both approaches organize work across steps; the way you describe the connections differs.</p>
 <p>You can understand this week's first graph without remembering LlamaIndex syntax. Focus on three questions: <strong>what does each step do, what data does it need, and what runs next?</strong></p>
 <h2 id="observe">9. Plan your first small graph<a class="headerlink" href="#observe" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Draw the small graph that you will code in Lesson 25.</p>
 <p>Before adding email decisions or tools, build a workflow with just two actions: write a greeting, then add a sentence saying the assistant is ready. This keeps the route simple while you learn the building blocks.</p>
 <div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>START --&gt; Write greeting --&gt; Add readiness sentence --&gt; END
 </code></pre></div>
@@ -2604,6 +2613,7 @@
 <p>The greeting changes because its text uses the input name. The arrows stay the same because this graph always runs the two actions in the same order. Changing input data does not by itself change the graph's connections.</p>
 </details>
 <h2 id="check">10. Check your understanding<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
+<p><strong>What we do:</strong> Answer five questions to check what you understood.</p>
 <p>In section 24 of <code translate="no">evidence.md</code>, include your greeting diagram and answer:</p>
 <ol>
 <li>What does LangGraph organize, and what work must your functions or model perform?</li>
