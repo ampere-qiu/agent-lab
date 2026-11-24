@@ -16,3 +16,7 @@ docs-ja/javascripts/
 docs-ja/stylesheets/
 docs-ja/images/
 docs-ja/licenses/
+
+# Local Week 6 documentation environment
+.venv-*/
+!week06-starter/.env.example

@@ -1,0 +1,4 @@
+# Valid published versions as of 2026-11-23; Python 3.11 recommended.
+langgraph==1.2.24
+langchain-groq==1.2.1
+python-dotenv==1.2.4

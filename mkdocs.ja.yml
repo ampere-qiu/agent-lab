@@ -60,6 +60,13 @@ nav:
   - 23 · イベントで処理をつなぐ: week-5-workflows.md
   - 小テスト2 · エージェントとワークフロー: week-5-quiz-2.md
   - 第05週 · まとめと完了確認: week-5-completion.md
+- 第06週 · LangGraph:
+  - 第06週 · 学習計画と準備: week-6-learning-plan.md
+  - 24 · LangGraph入門: week-6-introduction.md
+  - 25 · 最初のグラフを作る: week-6-first-graph.md
+  - 26 · アルフレッドのメール処理: week-6-email-graph.md
+  - 27 · ツールを使うアルフレッド: week-6-tool-agent.md
+  - 第06週 · 完了確認と用語集: week-6-completion.md
 - 参考:
   - コース全体の流れ: course-route.md
 markdown_extensions:

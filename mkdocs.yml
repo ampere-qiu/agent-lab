@@ -87,6 +87,13 @@ nav:
   - 23 · Agentic workflows: week-5-workflows.md
   - Quiz 2 · Agents and workflows: week-5-quiz-2.md
   - Week 05 · Conclusion and completion: week-5-completion.md
+- Week 06 · LangGraph:
+  - Week 06 · Plan and setup: week-6-learning-plan.md
+  - 24 · Introduction to LangGraph: week-6-introduction.md
+  - 25 · Build your first graph: week-6-first-graph.md
+  - 26 · Alfred’s email graph: week-6-email-graph.md
+  - 27 · Alfred’s tool-using agent: week-6-tool-agent.md
+  - Week 06 · Completion and glossary: week-6-completion.md
 - Reference:
   - Course route: course-route.md
 hooks:

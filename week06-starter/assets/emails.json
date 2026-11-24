@@ -1,0 +1,17 @@
+{
+  "legitimate": {
+    "sender": "pat.miller@example.com",
+    "subject": "Meeting at Wayne Enterprises",
+    "body": "Hello Alfred, could we arrange a short meeting with Mr. Wayne next Thursday about the charity event? Thank you, Pat."
+  },
+  "spam": {
+    "sender": "prizes@lottery.example",
+    "subject": "YOU WON A MILLION DOLLARS!",
+    "body": "Congratulations! To claim the lottery prize, send your bank details and an advance processing fee."
+  },
+  "urgent": {
+    "sender": "facilities@wayne.example",
+    "subject": "URGENT: Building alarm malfunction",
+    "body": "The security alarm is repeatedly malfunctioning. Please alert a human facilities manager right away."
+  }
+}
