@@ -1,0 +1,2734 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="日英のAI Agent Lab教材。基礎、ツール、smolagents、マルチエージェント調査、画像・ブラウザ実習を学びます。">
+      
+      
+      
+      
+        <link rel="prev" href="../week-6-learning-plan/">
+      
+      
+        <link rel="next" href="../week-6-first-graph/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>24 · LangGraph入門 - Agent Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-is-langgraph" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href=".." title="Agent Lab" class="md-header__button md-logo" aria-label="Agent Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.5 15.5c0 1.11-.89 2-2 2s-2-.89-2-2 .9-2 2-2 2 .9 2 2m-9-2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.89 2-2-.89-2-2-2M23 15v3c0 .55-.45 1-1 1h-1v1c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2v-1H2c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h1c0-3.87 3.13-7 7-7h1V5.73c-.6-.34-1-.99-1-1.73 0-1.1.9-2 2-2s2 .9 2 2c0 .74-.4 1.39-1 1.73V7h1c3.87 0 7 3.13 7 7h1c.55 0 1 .45 1 1m-2 1h-2v-2c0-2.76-2.24-5-5-5h-4c-2.76 0-5 2.24-5 5v2H3v1h2v3h14v-3h2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Agent Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              24 · LangGraph入門
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+<a class="md-header__button md-icon course-translate" href="../../week-6-introduction/" data-course-language lang="en" hreflang="en" title="このレッスンを英語で読む" aria-label="言語を英語に切り替える：このレッスン">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+  <span><span lang="en">EN</span> / <span lang="ja">日本語</span></span>
+</a>
+
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Agent Lab" class="md-nav__button md-logo" aria-label="Agent Lab" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.5 15.5c0 1.11-.89 2-2 2s-2-.89-2-2 .9-2 2-2 2 .9 2 2m-9-2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.89 2-2-.89-2-2-2M23 15v3c0 .55-.45 1-1 1h-1v1c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2v-1H2c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h1c0-3.87 3.13-7 7-7h1V5.73c-.6-.34-1-.99-1-1.73 0-1.1.9-2 2-2s2 .9 2 2c0 .74-.4 1.39-1 1.73V7h1c3.87 0 7 3.13 7 7h1c.55 0 1 .45 1 1m-2 1h-2v-2c0-2.76-2.24-5-5-5h-4c-2.76 0-5 2.24-5 5v2H3v1h2v3h14v-3h2z"/></svg>
+
+    </a>
+    Agent Lab
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1週 · 基礎とダミーエージェント
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1週 · 基礎とダミーエージェント
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-1-learning-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1週の学習計画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../before-you-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    始める前に
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unit-1-walkthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · 基礎と小テスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prepare-your-computer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · ローカル環境の準備
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dummy-agent-local/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · ダミーエージェント
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2週 · テンプレートとツール
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2週 · テンプレートとツール
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-2-learning-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2週の学習計画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-your-first-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · テンプレートを動かす
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../understand-the-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 · 仕組みを理解する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-agent-practical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 · ツールの登録とテスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quizzes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 · 学習の完了確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第03週 · smolagents
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第03週 · smolagents
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-learning-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第03週 · 学習計画とダウンロード
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 · smolagents入門
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-code-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 · CodeAgentを動かす
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-action-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · Pythonコードと構造化ツール呼び出し
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-custom-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11 · 関数とクラスで作るツール
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12 · Agentic RAGシステムを作る（任意）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-3-completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13 · 完了確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第04週 · smolagents Part 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第04週 · smolagents Part 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-4-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第04週 · 学習計画とダウンロード
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-4-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14 · 第03週のRAG理解度チェック
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-4-batman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15 · マルチエージェントシステム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-4-vision-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16 · 画像・ブラウザエージェント
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-4-completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17 · 完了確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第05週 · LlamaIndex
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第05週 · LlamaIndex
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-learning-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第05週 · 学習計画と準備
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18 · LlamaIndex入門
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-llamahub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19 · LlamaHubの連携機能
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20 · コンポーネントとRAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21 · LlamaIndexのツール
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-quiz-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    小テスト1 · コンポーネントとツール
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22 · LlamaIndexのエージェント
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23 · イベントで処理をつなぐ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-quiz-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    小テスト2 · エージェントとワークフロー
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-5-completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第05週 · まとめと完了確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第06週 · LangGraph
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第06週 · LangGraph
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-6-learning-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第06週 · 学習計画と準備
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24 · LangGraph入門
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24 · LangGraph入門
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-langgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. LangGraphとは何か
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. まず仕事の流れを考える
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. LangGraphはいつ使う？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. LangGraphはいつ使う？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        制御と自由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例を読む
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        だれが判断する？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使うかどうかを選ぶ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-and-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. モデルとワークフローの役割を分ける
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 4つの基本要素
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 4つの基本要素">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ノード：仕事を行う処理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状態：処理の間で共有する情報
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エッジ：次の処理を決める接続
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        グラフ：処理と接続の全体
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 1通のメールで情報の変化を追う
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 前の処理へ戻ることもある
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. これまでの学習とつなげる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 最初の小さなグラフを設計する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 理解度チェック
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作成に進む前の確認
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-6-first-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25 · 最初のグラフを作る
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-6-email-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26 · アルフレッドのメール処理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-6-tool-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27 · ツールを使うアルフレッド
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-6-completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第06週 · 完了確認と用語集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course-route/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コース全体の流れ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-langgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. LangGraphとは何か
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. まず仕事の流れを考える
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. LangGraphはいつ使う？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. LangGraphはいつ使う？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        制御と自由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例を読む
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        だれが判断する？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使うかどうかを選ぶ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-and-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. モデルとワークフローの役割を分ける
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 4つの基本要素
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 4つの基本要素">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ノード：仕事を行う処理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状態：処理の間で共有する情報
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エッジ：次の処理を決める接続
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        グラフ：処理と接続の全体
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 1通のメールで情報の変化を追う
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 前の処理へ戻ることもある
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. これまでの学習とつなげる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 最初の小さなグラフを設計する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 理解度チェック
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作成に進む前の確認
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="week-6-introduction">24 · LangGraph入門<a class="headerlink" href="#week-6-introduction" title="この見出しへのリンク">&para;</a></h1>
+<p><strong>目標：</strong>LangGraphで何を作れるか、処理の間で情報をどう引き継ぐかを説明し、Pythonを書く前に処理の流れを図にします。</p>
+<p>AIアプリケーションではモデルやツールを呼び出せます。今回は、<strong>複数の処理が必要な仕事で、次に何を実行するかをどう決め、必要な情報をどう引き継ぐか</strong>を考えます。</p>
+<p><strong>このページで行うこと：</strong>例を読み、小さな処理の流れを描き、<code translate="no">evidence.md</code>の24の欄に説明を書きます。最初のプログラムの作成と実行は<a href="../week-6-first-graph/">レッスン25</a>で行います。フォルダと環境の準備は<a href="../week-6-learning-plan/">学習計画</a>を参照してください。</p>
+<h2 id="what-is-langgraph">1. LangGraphとは何か<a class="headerlink" href="#what-is-langgraph" title="この見出しへのリンク">&para;</a></h2>
+<p><strong>LangGraphは、複数の処理をつないで動かすプログラムを作るためのフレームワークです。</strong> フレームワークとは、アプリケーションを作るための構造や道具を提供するライブラリです。この授業ではPythonから使います。</p>
+<p>個々の処理、各処理で使う情報、処理同士をつなぐルールは自分で定義します。LangGraphは、その接続に従って処理を実行し、途中の情報を引き継ぎます。</p>
+<p><strong>ワークフロー</strong>とは、仕事を終えるための処理の流れです。メールへの対応なら、メールを読む、迷惑メールか判断する、返信案を作る、といった処理があります。<strong>グラフ</strong>は、これらの処理と接続を表します。ここでいうグラフは数値の変化を示す図ではなく、処理がどうつながっているかを表すものです。</p>
+<p>LangGraph自体は言語モデルではありません。それだけでメールを理解したり返信を書いたりするわけではなく、仕事を行うのは自分で書いたPython関数です。その関数からモデルやツールを呼ぶこともできます。LangGraphは、どの関数をいつ動かすかを管理します。</p>
+<table>
+<thead>
+<tr>
+<th>確認したいこと</th>
+<th>対応する要素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ここではどんな仕事をするか</td>
+<td>ノード</td>
+</tr>
+<tr>
+<td>どんな情報を利用できるか</td>
+<td>状態</td>
+</tr>
+<tr>
+<td>次にどこへ進めるか</td>
+<td>エッジ</td>
+</tr>
+<tr>
+<td>仕事全体がどうつながるか</td>
+<td>グラフ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-workflow">2. まず仕事の流れを考える<a class="headerlink" href="#why-workflow" title="この見出しへのリンク">&para;</a></h2>
+<p>アルフレッドというアシスタントが、架空のメールを整理するとします。次のように動いてほしいと考えます。</p>
+<ol>
+<li>メールを読む。</li>
+<li>迷惑メールかどうかを判断する。</li>
+<li>迷惑メールなら返信案を作らずに終了する。</li>
+<li>正当なメールなら、人が確認するための返信案を作る。</li>
+</ol>
+<p>入力が違っても必ず同じ順番で全部の処理をするわけではありません。分類結果で次の処理が変わる<strong>判断の分かれ目</strong>があります。</p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>                    +--&gt; Handle spam --&gt; End
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Start --&gt; Classify -+
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                    +--&gt; Prepare draft --&gt; Review --&gt; End
+</code></pre></div>
+<p>矢印を左から右へ読みます。Classifyは分類、Handle spamは迷惑メールの処理、Prepare draftは返信案の作成、Reviewは確認です。分類後は<strong>どちらか一方</strong>の経路を進みます。すべてのメールで迷惑メール処理と返信案の作成の両方を行うのではありません。授業のプログラムでは、確認とは人に返信案を表示することです。自動送信はしません。</p>
+<p>この程度なら、通常のPython関数と<code translate="no">if</code>文でも書けます。複数の処理、分岐、繰り返しを1つの流れとして定義し、確認したいときにLangGraphが役立ちます。1回の計算だけにグラフの仕組みは不要です。ここでは、より大きな処理をどう整理するかを学びます。</p>
+<p><strong>一度考えましょう：</strong>図のどこで進む経路が分かれますか？迷惑メールの場合、確認の処理は実行されますか？理由を説明してから先へ進んでください。</p>
+<details class="success">
+<summary>経路を確認する</summary>
+<p>分類が判断の分かれ目です。迷惑メールは上の経路を進んで終了します。確認は下の経路にあるため、迷惑メールでは実行しません。</p>
+</details>
+<h2 id="when-to-use">3. LangGraphはいつ使う？<a class="headerlink" href="#when-to-use" title="この見出しへのリンク">&para;</a></h2>
+<h3 id="_1">制御と自由<a class="headerlink" href="#_1" title="この見出しへのリンク">&para;</a></h3>
+<p>AIアプリケーションでは、次の2つのバランスを考えます。</p>
+<ul>
+<li><strong>自由：</strong>次に何をするかをモデルが決めます。予想外の問題に対応しやすい一方、結果を予測しにくくなります。</li>
+<li><strong>制御：</strong>使える処理と順番を自分で決めます。動きを予測し、確認しやすくなります。</li>
+</ul>
+<p>旅行で考えてみましょう。自由は、タクシーの運転手に「面白い所へ連れて行って」と頼むことです。制御は電車の路線です。駅と分かれ道が前もって決まっています。第3週のsmolagentsの<code translate="no">CodeAgent</code>はタクシーに近く、<strong>LangGraphは電車の路線に近い</strong>ものです。駅でモデルを使うことはできますが、線路を敷くのは自分です。</p>
+<h3 id="_2">例を読む<a class="headerlink" href="#_2" title="この見出しへのリンク">&para;</a></h3>
+<p>文書についての質問に答えるアシスタントを作るとします。文書の種類によって扱い方が違うため、プログラムは経路を選ぶ必要があります。</p>
+<p><a class="course-figure-link" href="../images/huggingface-week06/langgraph-flow.png"><img alt="HFのフローチャート：質問と文書を受け取り、文書の種類を調べる。XLSはpandasを使うCodeAgentへ進む。PDFまたはTXTは画像や表の有無を調べ、ある場合はOCRとLLM、ない場合はテキストをLLMで処理する。" src="../images/huggingface-week06/langgraph-flow.png" /></a></p>
+<details class="info">
+<summary>この図の説明を読む</summary>
+<p>User Questionは利用者の質問、Input Documentは入力文書です。Check Document Type?は「文書の種類は？」、Check for Images/Tables?は「画像や表はある？」という意味です。Use CodeAgent with pandasはpandasを使うCodeAgent、OCR + LLMは文字認識とLLM、LLM on TextはテキストをそのままLLMで処理することを表します。</p>
+</details>
+<p><em>HFの図を変更せず使用しています。<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/when_to_use_langgraph">原典のレッスン</a> · <a href="../images/huggingface-week06/langgraph-flow.png">図を拡大する</a>。</em></p>
+<p>上から始め、矢印に沿って下へ進みます。<strong>ひし形は判断、黄色の長方形は作業</strong>です。上にある丸い2つの箱は入力です。</p>
+<ol>
+<li><strong>2つの入力：</strong>利用者の質問と文書を受け取ります。</li>
+<li><strong>最初の判断：</strong>文書の種類は何ですか？</li>
+<li><strong>XLS（Excelの表）は右へ進みます。</strong>CodeAgentが、表を扱うライブラリpandasを使うPythonコードを書いて答えを探します。</li>
+<li><strong>PDFまたはTXTは左へ進み、2つ目の判断をします。</strong>画像や表を含みますか？</li>
+<li><strong>Yes（ある）：</strong>OCRを使い、その文字をLLMへ渡します。OCR（光学文字認識）は、画像の中の文字をプログラムで使えるテキストに変える技術です。</li>
+<li><strong>No（ない）：</strong>すでに読めるテキストなので、そのままLLMへ渡します。</li>
+</ol>
+<p>1つの文書は<strong>1つの経路</strong>を通り、<strong>1つの黄色い長方形</strong>に着きます。答えを開く前に考えましょう。</p>
+<table>
+<thead>
+<tr>
+<th>文書</th>
+<th>最後の箱は？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>売上の表（<code translate="no">.xls</code>）</td>
+<td>?</td>
+</tr>
+<tr>
+<td>文字だけの物語（<code translate="no">.txt</code>）</td>
+<td>?</td>
+</tr>
+<tr>
+<td>スキャンした領収書を含むPDF</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<details class="success">
+<summary>経路を確認する</summary>
+<p>表は<strong>Use CodeAgent with pandas</strong>へ、物語は<strong>LLM on Text</strong>へ進みます。スキャンした領収書は画像を含むので、<strong>OCR + LLM</strong>へ進みます。</p>
+</details>
+<details class="info">
+<summary>この図のどこがエージェント？</summary>
+<p>左側はモデルを使いますが、モデルがツールを選んだり呼び出したりしないため、ここではエージェントではありません。右側はコードを書いて実行するため、エージェントです。1つのワークフローに両方を含められます。</p>
+</details>
+<h3 id="_3">だれが判断する？<a class="headerlink" href="#_3" title="この見出しへのリンク">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>判断の種類</th>
+<th>例</th>
+<th>同じ入力なら同じ経路？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pythonの固定ルール</td>
+<td>ファイル名が<code translate="no">.xls</code>で終わる</td>
+<td>はい</td>
+</tr>
+<tr>
+<td>モデルの回答</td>
+<td>LLMが迷惑メールかどうかを判断する</td>
+<td>同じとは限らない</td>
+</tr>
+</tbody>
+</table>
+<p>この図は固定ルールを使います。モデルに判断させることもできますが、どの経路があるかを決めるのは自分です。</p>
+<h3 id="_4">使うかどうかを選ぶ<a class="headerlink" href="#_4" title="この見出しへのリンク">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>LangGraphを使う？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>計算1回、またはモデル呼び出し1回</td>
+<td>おそらく不要。通常のPythonで十分</td>
+</tr>
+<tr>
+<td>途中に判断がある複数の処理</td>
+<td>はい</td>
+</tr>
+<tr>
+<td>前の処理で保存した情報を後で使う</td>
+<td>はい</td>
+</tr>
+<tr>
+<td>Pythonのルールとモデルを組み合わせる</td>
+<td>はい</td>
+</tr>
+<tr>
+<td>続ける前に人の承認が必要</td>
+<td>はい</td>
+</tr>
+<tr>
+<td>手順を前もって決められない自由な仕事</td>
+<td>より自由なエージェントが合うことがある</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code translate="no">if</code>と<code translate="no">else</code>で書けばよいのでは？</strong>書けますし、小さなプログラムならそれで十分です。大きくなると、LangGraphは共有する状態、グラフの図、実行の追跡、人の確認のための一時停止を助けてくれます。</p>
+<p><strong>LangChainとの違いは？</strong>LangChainはモデルやツールを呼び出すための共通部品を提供します。LangGraphは処理の順番を管理します。別々のパッケージですが、一緒によく使われます。</p>
+<p><strong>覚えておこう：</strong>仕事を、判断を含む箱と矢印で描けるなら、LangGraphは良い選択です。</p>
+<h2 id="model-and-graph">4. モデルとワークフローの役割を分ける<a class="headerlink" href="#model-and-graph" title="この見出しへのリンク">&para;</a></h2>
+<p>モデルの呼び出しと、処理をつなぐ接続には別々の役割があります。</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>役割</th>
+<th>メールの例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python関数</td>
+<td>1つの仕事を行う</td>
+<td>サンプルメールを読む、返信案の形式を整える</td>
+</tr>
+<tr>
+<td>言語モデル（使う場合）</td>
+<td>指示に対する応答を作る</td>
+<td>迷惑メールかどうかを判断する</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>処理と接続を管理する</td>
+<td>分類を実行し、選ばれた経路を進める</td>
+</tr>
+</tbody>
+</table>
+<p>モデルが分類を返しても、それだけでプログラムが自動的に別の処理へ移るわけではありません。分類結果を使って経路を選ぶルールを、自分でグラフに定義する必要があります。</p>
+<p>最初の演習ではPythonの固定ルールで判断し、APIキーなしで流れを確認します。その後、分類をモデルに任せても、進める経路を定義するのはグラフです。モデルを使うと処理の中身は変わりますが、仕事の流れを定義する必要はなくなりません。</p>
+<h2 id="vocabulary">5. 4つの基本要素<a class="headerlink" href="#vocabulary" title="この見出しへのリンク">&para;</a></h2>
+<p>メール処理の各部分に、LangGraphで使う名前をつけてみましょう。</p>
+<h3 id="_5">ノード：仕事を行う処理<a class="headerlink" href="#_5" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>ノード（node）</strong>は、通常はPython関数で書く1つの処理です。現在の情報を受け取り、変更した情報を返します。「メールを分類する」と「返信案を作る」は仕事が違うため、別々のノードです。</p>
+<h3 id="_6">状態：処理の間で共有する情報<a class="headerlink" href="#_6" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>状態（state）</strong>は、ワークフローの中で引き継ぐデータです。メール整理なら、メール本文、分類結果、返信案などが入ります。次のノードは、前のノードが作った情報を読むことができます。</p>
+<p>状態はデータであり、処理を実行する命令そのものではありません。「迷惑メール」と保存すれば判断結果は残りますが、その結果に応じて経路を選ぶルールが別に必要です。</p>
+<h3 id="_7">エッジ：次の処理を決める接続<a class="headerlink" href="#_7" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>エッジ（edge）</strong>は処理と処理の接続です。通常のエッジは決まった次の処理へ進みます。<strong>条件付きエッジ</strong>は、分類が迷惑メールかどうかなどのルールによって次の処理を選びます。</p>
+<p>矢印は実行が進める方向を表します。矢印自体がメールのコピーなのではなく、データは共有状態によって引き継がれます。</p>
+<h3 id="_8">グラフ：処理と接続の全体<a class="headerlink" href="#_8" title="この見出しへのリンク">&para;</a></h3>
+<p><strong>グラフ（graph）</strong>は、ノード、状態の定義、接続をまとめた、実行できる処理の流れです。<code translate="no">START</code>と<code translate="no">END</code>は開始と終了の目印であり、自分で処理関数を書く必要はありません。</p>
+<h2 id="state-example">6. 1通のメールで情報の変化を追う<a class="headerlink" href="#state-example" title="この見出しへのリンク">&para;</a></h2>
+<p>入力が会議の日程を相談するメールだったとします。各段階で分かっている情報を追います。</p>
+<table>
+<thead>
+<tr>
+<th>処理の時点</th>
+<th>メール</th>
+<th>分類</th>
+<th>返信案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>処理前</td>
+<td>会議の相談</td>
+<td>未判定</td>
+<td>未作成</td>
+</tr>
+<tr>
+<td>分類後</td>
+<td>同じ会議の相談</td>
+<td>正当なメール</td>
+<td>未作成</td>
+</tr>
+<tr>
+<td>返信案の作成後</td>
+<td>同じ会議の相談</td>
+<td>正当なメール</td>
+<td>確認用の返信案</td>
+</tr>
+</tbody>
+</table>
+<p>分類の処理で判断結果を追加します。返信案を作る処理はメールと判断結果を使います。元のメールも引き続き利用できます。1つの項目を更新するために、状態のすべての項目を置き換える必要はありません。</p>
+<p>分類が<strong>迷惑メール</strong>だった場合も考えましょう。条件付きエッジが迷惑メールの経路を選びます。返信案を作るノードは実行しないため、返信案はありません。結果を説明するときは、<strong>状態に残ったデータ</strong>と<strong>実際に通ったノードの経路</strong>の両方を見る必要があります。</p>
+<p><strong>やってみましょう：</strong>迷惑メールを処理した後の状態を、ノートに1行追加してください。どの情報が残り、どの項目がまだ作られていませんか？</p>
+<details class="success">
+<summary>行の例</summary>
+<p>元のメールは残り、分類は迷惑メールで、返信案は未作成です。迷惑メールの処理に、返信案の作成ノードは必要ありません。</p>
+</details>
+<h2 id="routes">7. 前の処理へ戻ることもある<a class="headerlink" href="#routes" title="この見出しへのリンク">&para;</a></h2>
+<p>1回通過して終わるだけでなく、処理を繰り返す仕事もあります。例えばアシスタントが計算ツールを要求し、計算結果を受け取ってから回答する場合です。</p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Start --&gt; Assistant --tool requested--&gt; Tool
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>              ^                         |
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>              +------- result ----------+
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>              |
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              +--no tool requested--&gt; End
+</code></pre></div>
+<p>Assistantはアシスタント、Toolはツールです。戻りの矢印が<strong>ループ</strong>を作ります。ツールの実行後、アシスタントは結果をメッセージ履歴で受け取り、もう一度処理します。停止する条件も必要です。ツール要求がなければ終了へ進みます。プログラムではステップ数にも上限を設け、誤った動作で延々と続かないようにします。</p>
+<p>実装はレッスン27で行います。今は戻りの矢印と出口を見つけてください。ツール呼び出し用のAPIを覚える必要はありません。</p>
+<h2 id="compare">8. これまでの学習とつなげる<a class="headerlink" href="#compare" title="この見出しへのリンク">&para;</a></h2>
+<p>第5週のLlamaIndexワークフローでは、ある処理がイベントを作り、それを別の処理が受け取る形で接続しました。今回は、ノード同士を明示的につなぎ、共有する状態を定義します。どちらも複数の処理を整理する仕組みですが、接続を表す方法が異なります。</p>
+<p>LlamaIndexの構文を覚えていなくても、今週の最初のグラフは理解できます。<strong>各処理で何をするか、どんなデータが必要か、次に何を実行するか</strong>の3点に注目してください。</p>
+<h2 id="observe">9. 最初の小さなグラフを設計する<a class="headerlink" href="#observe" title="この見出しへのリンク">&para;</a></h2>
+<p>メールの判断やツールを追加する前に、挨拶を書く、その後で準備ができたことを伝える1文を追加する、という2つの処理を作ります。経路を単純にして、まず基本要素を確認します。</p>
+<div class="highlight"><pre><span></span><code translate="no"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>START --&gt; Write greeting --&gt; Add readiness sentence --&gt; END
+</code></pre></div>
+<p>Write greetingは挨拶を書く処理、Add readiness sentenceは準備完了の文を追加する処理です。ノートに2つの処理の箱を描き、順番に矢印でつないでください。入力は相手の名前Bruceです。共有するデータは、その名前と空のメッセージから始まります。</p>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>行う仕事</th>
+<th>その後のメッセージ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>処理前</td>
+<td>入力の名前を保持する</td>
+<td>空</td>
+</tr>
+<tr>
+<td>挨拶を書く</td>
+<td>名前を使って挨拶を書く</td>
+<td>Good evening, Bruce.</td>
+</tr>
+<tr>
+<td>準備完了の文を追加する</td>
+<td>作成済みの文章へ1文を追加する</td>
+<td>Good evening, Bruce. Alfred is ready.</td>
+</tr>
+</tbody>
+</table>
+<p>2番目の処理は、1番目が作ったメッセージを必要とします。この依存関係があるため、実行順序が大切です。名前は入力データであり、このグラフの順序を決めるものではありません。</p>
+<p>レッスン25では2つのノードに<code translate="no">greet</code>と<code translate="no">finish</code>というPython上の名前をつけます。また、<code translate="no">visited</code>というリストを用意し、ノードが実行されるたびにその名前を追加します。これは順序を確認するために自分で作る記録です。ターミナルの<code translate="no">MESSAGE</code>と<code translate="no">PATH</code>という表示も、自分のプログラムの出力です。LangGraphが自動で用意する特別な表示ではありません。</p>
+<p><strong>予測：</strong>BruceをBarbaraへ変えたら挨拶は変わりますか？矢印の接続も変わりますか？両方の予測を書いてから答えを開いてください。</p>
+<details class="success">
+<summary>理由を考える</summary>
+<p>挨拶は名前の入力を使うため変わります。矢印は常に同じ2つの処理を同じ順番で動かすので変わりません。入力データを変えるだけで、グラフの接続が変わるわけではありません。</p>
+</details>
+<h2 id="check">10. 理解度チェック<a class="headerlink" href="#check" title="この見出しへのリンク">&para;</a></h2>
+<p><code translate="no">evidence.md</code>の24の欄に挨拶の図を入れ、次の質問に答えてください。</p>
+<ol>
+<li>LangGraphは何を管理し、関数やモデルはどんな仕事をしますか？</li>
+<li>メールの分類結果を保存するのはどの要素で、次のノードを選ぶのはどの要素ですか？</li>
+<li>挨拶の2番目の処理が1番目の結果を必要とするのはなぜですか？</li>
+<li>言語モデルなしでもLangGraphを動かせますか？このページの例で説明してください。</li>
+<li>ツールのループはどの条件で終了できますか？</li>
+</ol>
+<details class="success">
+<summary>解答のポイント</summary>
+<p>LangGraphは処理の接続と実行、状態の引き継ぎを管理します。個々の仕事は関数や任意のモデル呼び出しが行います。分類結果を保存するのは状態で、それを使って次のノードを選ぶのは条件付きエッジです。挨拶の2番目の処理は、1番目が作った文章に追加するため、その結果を必要とします。挨拶なら通常のPython関数だけで動かせます。ツール要求がなくなり、終了の経路が選ばれるとループが終わります。</p>
+</details>
+<h2 id="checkpoint">作成に進む前の確認<a class="headerlink" href="#checkpoint" title="この見出しへのリンク">&para;</a></h2>
+<p>自分の図で、処理、その処理に必要な情報、次の接続を指して説明できるか確認してください。名前を変えると文章は変わっても、経路は同じになる理由も説明しましょう。</p>
+<p><strong>次へ：</strong><a href="../week-6-first-graph/">25 · 最初のグラフを作る</a>。挨拶の図を少しずつPythonファイルへ書き換え、実行して各処理の結果を確認します。</p>
+<p><em>参考：<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">Hugging Face — Introduction to LangGraph</a>、<a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/building_blocks">Building Blocks</a>。授業用の例と活動は本コースのアレンジです。</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../week-6-learning-plan/" class="md-footer__link md-footer__link--prev" aria-label="前: 第06週 · 学習計画と準備">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                第06週 · 学習計画と準備
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../week-6-first-graph/" class="md-footer__link md-footer__link--next" aria-label="次: 25 · 最初のグラフを作る">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                25 · 最初のグラフを作る
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">SI Labの学生向けにAmpereが作成 · 原典：Hugging Face</div>
+  
+  
+    
+      <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">Material for MkDocs</a> で作成
+    
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/language.js"></script>
+      
+        <script src="../javascripts/figure-viewer.js"></script>
+      
+    
+  </body>
+</html>
