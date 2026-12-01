@@ -7,7 +7,7 @@ Learn to build and understand AI agents with Python.
 Follow guided lessons, create your own programs, and check how models, tools, and workflows work together. Lessons are available in English and Japanese.
 
 [Start learning](week-1-learning-plan.md){ .md-button .md-button--primary }
-[Week 6 · LangGraph](week-6-learning-plan.md){ .md-button }
+[Week 7 · Summary](week-7-learning-plan.md){ .md-button }
 
 </div>
 
@@ -23,6 +23,7 @@ Start with Week 1 if you are new, or open the learning plan for the week you are
 | [4](week-4-preview.md) | Teams, vision, and browsers | Connect specialist agents and work with images and browser tools. |
 | [5](week-5-learning-plan.md) | LlamaIndex | Connect retrieval components, tools, agents, and event-driven workflows. |
 | [6](week-6-learning-plan.md) | LangGraph | Build graphs with shared state, conditional routes, and tool loops. |
+| [7](week-7-learning-plan.md) | Summary | Review agents, tools and RAG, and learn when to choose each framework or agent. |
 
 ## Follow each lesson { #how-to-learn }
 

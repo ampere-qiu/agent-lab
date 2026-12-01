@@ -94,6 +94,11 @@ nav:
   - 26 · Alfred’s email graph: week-6-email-graph.md
   - 27 · Alfred’s tool-using agent: week-6-tool-agent.md
   - Week 06 · Completion and glossary: week-6-completion.md
+- Week 07 · Summary:
+  - Week 07 · Overview: week-7-learning-plan.md
+  - 28 · Agents and tools: week-7-agents-tools.md
+  - 29 · RAG: week-7-rag.md
+  - 30 · Choosing a framework and an agent: week-7-choosing.md
 - Reference:
   - Course route: course-route.md
 hooks:

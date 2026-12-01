@@ -7,7 +7,7 @@ PythonでAIエージェントを作り、その仕組みを学びます。
 レッスンに沿って自分のプログラムを作り、モデル、ツール、ワークフローのつながりを確認します。教材は英語と日本語で読めます。
 
 [学習を始める](week-1-learning-plan.md){ .md-button .md-button--primary }
-[第6週 · LangGraph](week-6-learning-plan.md){ .md-button }
+[第7週 · まとめ](week-7-learning-plan.md){ .md-button }
 
 </div>
 
@@ -23,6 +23,7 @@ PythonでAIエージェントを作り、その仕組みを学びます。
 | [4](week-4-preview.md) | チーム・画像・ブラウザ | 専門のエージェントをつなぎ、画像やブラウザのツールを使います。 |
 | [5](week-5-learning-plan.md) | LlamaIndex | 検索の構成要素、ツール、エージェント、イベント駆動型ワークフローをつなぎます。 |
 | [6](week-6-learning-plan.md) | LangGraph | 共有状態、条件分岐、ツールのループを持つグラフを作ります。 |
+| [7](week-7-learning-plan.md) | まとめ | エージェント、ツール、RAGを振り返り、フレームワークやエージェントの選び方を学びます。 |
 
 ## レッスンの進め方 { #how-to-learn }
 
